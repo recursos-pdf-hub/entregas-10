@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12305A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="柔道マップ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="icon" href="img/icon-192.png">
+<title>柔道からだマップ™ · 学習ページ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sumi:#12305A;--txt:#22303F;--soft:#5A6672;--cream:#F6F1E6;--paper:#FFFFFF;--line:#DDD6C6;--red:#B8472B;--redl:#FBECE6;--hi:#CFE8C6;--green:#3E7D3A;--greenl:#E6F2E0;--blue:#1F6FB2;
+--b1:#7DB86F;--b2:#1F6FB2;--b3:#12305A;--nav:68px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream)}
+body{font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;color:var(--txt);line-height:1.7;word-break:normal;line-break:strict;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom));overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img{max-width:100%;display:block}
+.strip{background:var(--sumi);color:#DCE6EF;font-size:11px;font-weight:700;letter-spacing:.04em;text-align:center;padding:7px 16px;line-height:1.5}
+.hd{background:var(--sumi);color:var(--paper);padding:18px 20px 46px;border-radius:0 0 26px 26px}
+.hd h1{font-size:28px;font-weight:900;line-height:1.3;letter-spacing:.01em}
+.hd p{margin-top:8px;font-size:14.5px;color:#DCE6EF;line-height:1.7}
+.hd .kick{display:inline-block;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.06em}
+.wrap{padding:0 16px;max-width:720px;margin:0 auto}
+.lift{margin-top:-30px;position:relative}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 8px 22px rgba(18,48,90,.07)}
+.sec{font-size:20px;font-weight:900;color:var(--sumi);margin:26px 0 12px}
+.bar{height:9px;background:#E3DFD2;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--green),#7DB86F)}
+.muted{color:var(--soft);font-size:13.5px}
+.page{display:none}.page.on{display:block}
+/* nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--sumi);display:grid;grid-template-columns:repeat(6,1fr);height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-radius:18px 18px 0 0}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#B9C7D6;text-decoration:none;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+nav.tabs a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--hi)}
+/* home */
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big a{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 14px;text-decoration:none;min-height:112px;box-shadow:0 4px 14px rgba(18,48,90,.05)}
+.big a b{font-size:16.5px;font-weight:900;color:var(--sumi);line-height:1.35}
+.big a span{font-size:12.5px;color:var(--soft);line-height:1.55}
+.big a .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.big a .ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cont{display:flex;gap:14px;align-items:center;text-decoration:none}
+.cont img{width:74px;height:85px;object-fit:cover;border-radius:10px;flex:none;background:var(--cream)}
+.cont .k{font-size:12px;font-weight:900;letter-spacing:.06em}
+.cont b{display:block;font-size:16.5px;color:var(--sumi);line-height:1.4}
+.dl{display:flex;flex-direction:column;gap:10px}
+.dl a{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none}
+.dl a .lt{width:38px;height:38px;border-radius:10px;color:#fff;font-weight:900;display:grid;place-items:center;flex:none;font-size:17px}
+.dl a .tx{flex:1;min-width:0}.dl a .tx b{display:block;font-size:14.5px;color:var(--sumi);line-height:1.45}.dl a .tx small{color:var(--soft);font-size:12px}
+.dl a .go{font-size:12px;font-weight:900;color:var(--red);flex:none;border:1.5px solid var(--red);border-radius:20px;padding:3px 10px}
+.dl a.main{background:var(--red);border-color:var(--red)}.dl a.main .tx b,.dl a.main .tx small{color:#fff}.dl a.main .go{color:#fff;border-color:#fff}.dl a.main .lt{background:rgba(255,255,255,.18)}
+/* sheets */
+.search{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 16px;height:54px;box-shadow:0 8px 22px rgba(18,48,90,.07)}
+.search svg{width:20px;height:20px;stroke:var(--soft);fill:none;stroke-width:2;flex:none}
+.search input{border:0;background:none;font:inherit;font-size:15px;flex:1;min-width:0;outline:none;color:var(--txt)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none;margin:12px -16px 0;padding-left:16px;padding-right:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:30px;padding:8px 15px;font-size:13.5px;font-weight:700;color:var(--sumi);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.chip.on{background:var(--sumi);border-color:var(--sumi);color:#fff}
+.belt{display:inline-block;width:22px;height:8px;border-radius:2px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.chl{display:flex;flex-direction:column;gap:10px}
+.chl button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%}
+.chl .lt{width:44px;height:44px;border-radius:12px;color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center;flex:none}
+.chl .tx{flex:1;min-width:0}.chl .tx b{display:block;font-size:15px;color:var(--sumi);line-height:1.4}
+.chl .tx small{display:block;color:var(--soft);font-size:12px;margin:2px 0 6px}
+.lvd{display:flex;gap:3px;margin-top:7px;flex-wrap:wrap}.lvd i{width:9px;height:9px;border-radius:2px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.sc{position:relative;border-radius:16px;overflow:hidden;background:#12305A;text-decoration:none;text-align:left;display:block;width:100%;box-shadow:0 4px 14px rgba(18,48,90,.08)}
+.sc img{width:100%;aspect-ratio:7/8;object-fit:cover;background:#FBF3E6}
+.sc .ov{display:block;padding:10px 12px 15px;color:#fff}
+.sc .ov .k{font-size:11.5px;font-weight:900;color:var(--hi);letter-spacing:.06em}
+.sc .ov b{display:block;font-size:15px;line-height:1.35;font-weight:900}
+.sc .ov small{display:block;font-size:11.5px;color:#E6DECF;line-height:1.4;margin-top:2px}
+.sc .cb{position:absolute;left:0;right:0;bottom:0;height:5px}
+.sc .lvtag{position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:700;background:rgba(255,253,249,.92);color:var(--sumi);border-radius:20px;padding:2px 8px 2px 6px;display:flex;align-items:center;gap:5px}
+.sc .lvtag .belt{width:14px;height:6px}
+.sc .ok{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.sc .ok svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3}
+.cnt{font-size:12.5px;font-weight:700;color:var(--soft);letter-spacing:.04em;margin:16px 0 8px}
+/* viewer */
+.vw{position:fixed;inset:0;z-index:50;background:var(--cream);display:none;flex-direction:column}
+.vw.on{display:flex}
+.vw .top{background:var(--sumi);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
+.vw .top .x{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.vw .top .x svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4}
+.vw .top .tt{flex:1;min-width:0}.vw .top .tt small{display:block;font-size:11px;color:var(--hi);font-weight:900;letter-spacing:.06em}.vw .top .tt b{display:block;font-size:14.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vw .sc2{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.vw .sc2 img{width:min(100%,820px);max-width:none;margin:0 auto}
+.vw.zoom .sc2 img{width:200%;max-width:1640px}
+.fv{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);flex:none;display:grid;place-items:center}.fv svg,.sc .hrt svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}.fv.on svg{fill:#F4C542;stroke:#F4C542}.sc .hrt{position:absolute;left:10px;bottom:calc(100% - 10px);display:none}
+.star{position:absolute;right:10px;top:38px;width:26px;height:26px;border-radius:50%;background:#12305A;display:grid;place-items:center}.star svg{width:15px;height:15px;fill:#F4C542}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.big{grid-template-columns:repeat(4,1fr)}}
+.vw .act{display:flex;gap:8px;padding:10px 12px;background:var(--paper);border-top:1px solid var(--line);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.vw .act button,.vw .act a{flex:1;border-radius:12px;padding:11px 6px;font-weight:900;font-size:13px;text-align:center;border:1.5px solid var(--line);background:#fff;text-decoration:none;color:var(--sumi)}
+.vw .act .mk{flex:2;background:var(--green);border-color:var(--green);color:#fff}
+.vw .act .mk.done{background:var(--greenl);color:var(--green);border-color:var(--green)}
+/* route */
+.wk{display:flex;gap:12px;align-items:flex-start}
+.wk .no{width:52px;height:52px;border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1.1}
+.wk .no small{font-size:10px;font-weight:700;letter-spacing:.06em}.wk .no b{font-size:21px;font-weight:900}
+.wk .tx{flex:1;min-width:0}.wk .tx b{display:block;font-size:15.5px;color:var(--sumi);line-height:1.4;font-weight:900}
+.wk .tx small{display:block;color:var(--soft);font-size:11.5px;font-weight:700;letter-spacing:.03em;margin-top:2px}
+.badge{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.06em;border-radius:20px;padding:2px 10px;margin-bottom:5px}
+.wkc{margin-bottom:12px;cursor:pointer}
+.wkc.cur{border:2px solid var(--hi)}
+.wkc .bar{margin-top:12px}
+.days{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.wkc.open .days{display:block}
+.day{display:flex;gap:10px;padding:7px 0;font-size:13.5px;align-items:flex-start}
+.day .d{flex:none;width:46px;font-weight:900;color:var(--sumi);font-size:12.5px;padding-top:2px}
+.day .c{flex:1;min-width:0}
+.day .c a{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border-radius:8px;background:var(--cream);text-decoration:none;font-size:12.5px;border:1px solid var(--line)}
+.day .c a.ok{background:var(--greenl);border-color:var(--green);color:var(--green);font-weight:700}
+/* review */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats b{display:block;font-size:24px;font-weight:900;color:var(--sumi);line-height:1.2}
+.stats small{font-size:12px;color:var(--soft)}
+.stats>div+div{border-left:1px solid var(--line)}
+.qc{margin-top:8px}
+.qc .qh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.qc .tag{font-size:11.5px;font-weight:900;color:#fff;border-radius:20px;padding:4px 12px;letter-spacing:.04em}
+.qc .open{font-size:12px;font-weight:900;color:var(--red);letter-spacing:.04em}
+.qc .q{font-size:19px;font-weight:900;color:var(--sumi);line-height:1.5}
+.qc .ctx{margin-top:10px;background:var(--redl);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--txt)}
+.qc .ctx small{display:block;font-size:11px;font-weight:900;color:var(--red);letter-spacing:.06em}
+.qc .ans{display:none;margin-top:12px;background:#EEF4EA;border-radius:12px;padding:12px 14px;font-size:14.5px}
+.qc .ans small{display:block;font-size:11px;font-weight:900;color:var(--green);letter-spacing:.08em;margin-top:6px}
+.qc .ans small:first-child{margin-top:0}
+.qc.rev .ans{display:block}
+.qc .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.qc .btns button{border-radius:12px;padding:12px 6px;font-weight:900;font-size:14px;border:2px solid}
+.qc .b-ok{border-color:var(--green)!important;color:var(--green)}
+.qc .b-ag{border-color:var(--red)!important;color:var(--red)}
+.qc .b-show{grid-column:1/-1;background:var(--sumi);border-color:var(--sumi)!important;color:#fff}
+.qc .btns .b-ok,.qc .btns .b-ag{display:none}
+.qc.rev .btns .b-ok,.qc.rev .btns .b-ag{display:block}
+.qc.rev .btns .b-show{display:none}
+.qc .hint{margin-top:10px;font-size:12px;color:var(--soft)}
+/* bonus */
+.bl{display:flex;flex-direction:column;gap:14px}
+.bo{display:flex;gap:14px;align-items:flex-start}
+.bo img{width:96px;flex:none;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.bo .tx{flex:1;min-width:0}.bo .tx small{font-size:11.5px;font-weight:900;color:var(--red);letter-spacing:.05em}
+.bo .tx b{display:block;font-size:15.5px;color:var(--sumi);line-height:1.45;margin:2px 0 4px}
+.bo .tx p{font-size:13px;color:var(--soft);line-height:1.6}
+.btn{display:block;text-align:center;background:var(--red);color:#fff;text-decoration:none;font-weight:900;font-size:14px;border-radius:12px;padding:11px 12px;margin-top:10px}
+/* more */
+.more h3{font-size:16px;font-weight:900;color:var(--sumi);margin-bottom:8px}
+.more ol,.more ul{padding-left:20px;font-size:14px}.more li{margin-bottom:6px}
+.more p{font-size:14px}
+.more .card{margin-bottom:14px}
+.next{border-left:6px solid var(--red)}
+.disc{font-size:12.5px;color:var(--soft)}
+.reset{margin-top:10px;font-size:13px;font-weight:700;color:var(--red);border:1.5px solid var(--red);border-radius:10px;padding:7px 14px}
+.foot{text-align:center;font-size:11.5px;color:var(--soft);padding:24px 16px 20px}
+.hd h1,.hd p,.card b,.tt b{text-wrap:pretty;word-break:auto-phrase}
+</style>
+</head>
+<body>
+<div class="strip">柔道の動きと体の使い方を学ぶための教材です。<br>指導者の代わりにはなりません。</div>
+
+<!-- HOME -->
+<section class="page" id="p-home">
+ <div class="hd"><span class="kick">ようこそ</span><h1>柔道からだマップ™</h1><p>受身から固技まで122枚の解剖図解シート＋特典6点</p></div>
+ <div class="wrap lift">
+  <div class="card" id="h-prog"></div>
+  <div class="sec">どこから始めますか</div>
+  <div class="big">
+   <a href="#sheets"><span class="ic" style="background:#B8472B"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="12" height="16" rx="2"/><path d="M9 21h10V7"/></svg></span><b>シート</b><span>6章・122枚を章とレベルで探す</span></a>
+   <a href="#route"><span class="ic" style="background:#3E7D3A"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg></span><b>8週間ルート</b><span>次に学ぶシートがいつもわかる</span></a>
+   <a href="#review"><span class="ic" style="background:#1F6FB2"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg></span><b>問題で復習</b><span>学んだシートを短い問題で</span></a>
+   <a href="#bonus"><span class="ic" style="background:#A87B1E"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 .5 6-1.5S14 5 12 9"/></svg></span><b>特典6点</b><span>PDFで開いて印刷できます</span></a>
+  </div>
+  <div class="sec">PDFをダウンロード</div>
+  <div class="dl" id="h-pdf"></div>
+  <p class="muted" style="margin-top:10px">PDFはA4で印刷できます。スマートフォンでは「ファイル」アプリやブックに保存すると、いつでも開けます。</p>
+ </div>
+</section>
+
+<!-- SHEETS -->
+<section class="page" id="p-sheets">
+ <div class="hd"><h1>シート</h1><p>6章・122枚の解剖図解シート。技の名前、よみがな、ローマ字、番号で探せます。</p></div>
+ <div class="wrap lift">
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="技の名前・よみ・番号で検索" autocomplete="off"></label>
+  <div class="chips" id="lvchips"></div>
+  <div class="chips" id="chchips" style="margin-top:2px"></div>
+  <div id="chlist"></div>
+  <div class="cnt" id="cnt"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<!-- ROUTE -->
+<section class="page" id="p-route">
+ <div class="hd"><h1>8週間の学習ルート</h1><p>122枚を番号の順に読む週ごとの計画です。週に5日読み、残りの2日は復習と休みにします。</p></div>
+ <div class="wrap lift">
+  <div class="card" id="r-sum"></div>
+  <div class="sec">今週</div>
+  <div id="r-cur"></div>
+  <div class="sec">すべての週</div>
+  <div id="r-all"></div>
+ </div>
+</section>
+
+<!-- REVIEW -->
+<section class="page" id="p-review">
+ <div class="hd"><h1>復習</h1><p>学んだシートからの短い問題です。「もう一度」は明日、「わかった」は数日後にまた出てきます。</p></div>
+ <div class="wrap lift">
+  <div class="card stats" id="v-stats"></div>
+  <div class="chips" id="v-chips"></div>
+  <div class="cnt" id="v-cnt"></div>
+  <div class="card qc" id="v-q"></div>
+ </div>
+</section>
+
+<!-- BONUS -->
+<section class="page" id="p-bonus">
+ <div class="hd"><h1>特典</h1><p>本編と一緒に使う6つの特典です。PDFで開き、必要なページを印刷してください。</p></div>
+ <div class="wrap lift"><div class="bl" id="b-list"></div></div>
+</section>
+
+<!-- MORE -->
+<section class="page more" id="p-more">
+ <div class="hd"><h1>その他</h1><p>使い方、学習記録、ホーム画面への追加について。</p></div>
+ <div class="wrap lift">
+  <div class="card"><h3>使い方</h3><ol>
+   <li>「ルート」で今週のシートを確認し、1日3〜4枚を読みます。</li>
+   <li>シートを開いて図と「動きを一歩ずつ」を読み、道場で確かめます。</li>
+   <li>読み終えたら「学習済みにする」を押します。ルートの進み具合に反映されます。</li>
+   <li>「復習」で、学んだシートの体重配分とよくある間違いを問題で確認します。</li>
+   <li>印刷したいときは、ホームか「特典」からPDFを開きます。</li>
+  </ol></div>
+  <div class="card"><h3>ホーム画面に追加する</h3><ul>
+   <li>iPhone（Safari）：共有ボタン →「ホーム画面に追加」。</li>
+   <li>Android（Chrome）：右上のメニュー →「ホーム画面に追加」。</li>
+  </ul><p class="muted" style="margin-top:6px">アプリのように1回のタップで開けます。</p></div>
+  <div class="card"><h3>学習記録について</h3><p>学習済みのシート、お気に入り、復習の記録は、この端末のブラウザの中だけに保存されます。別の端末やブラウザでは、最初からの表示になります。</p><button class="reset" id="reset">学習記録をリセット</button></div>
+  <div class="card"><h3>安全のために</h3><ul><li>投げる練習は、受身ができる相手と、有資格の指導者のいる場所で行います。</li><li>絞技と関節技はゆっくり行い、「参った」の合図ですぐに放します。小さい子どもには行わせません。</li><li>脚を取る形の技は、現在の多くの試合規則で制限されています。所属団体の規則に従ってください。</li></ul></div>
+  <div class="card next"><h3>次のステップ</h3><ol>
+   <li>このページをブックマークするか、ホーム画面に追加します。</li>
+   <li>「ルート」の第1週・1日目（001〜003）を開きます。</li>
+   <li>次の稽古の前に、そのシートの「よくある間違いと直し方」を読み返します。</li>
+  </ol></div>
+  <div class="card"><h3>ご注意</h3><p class="disc">柔道からだマップ™は、柔道の動きと体の使い方を学ぶための教材です。指導者の指導に代わるものではなく、医療上の助言でもありません。いかなる柔道連盟・団体とも関係のない独立した教材です。イラストはAIで作成した学習用の図解です。</p></div>
+ </div>
+ <div class="foot">© 2026 柔道からだマップ™ · からだ図解ラボ</div>
+</section>
+
+<nav class="tabs" id="tabs">
+ <a href="#home" data-p="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>ホーム</a>
+ <a href="#sheets" data-p="sheets"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="12" height="16" rx="2"/><path d="M9 21h10V7"/></svg>シート</a>
+ <a href="#route" data-p="route"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg>ルート</a>
+ <a href="#review" data-p="review"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>復習</a>
+ <a href="#bonus" data-p="bonus"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 .5 6-1.5S14 5 12 9"/></svg>特典</a>
+ <a href="#more" data-p="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>その他</a>
+</nav>
+
+<div class="vw" id="vw">
+ <div class="top"><button class="x" id="vx" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt"><small id="vk"></small><b id="vt"></b></div><button class="fv" id="vf" aria-label="お気に入り"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 3 1.1-6.2L3 9.7l6.2-.9z"/></svg></button></div>
+ <div class="sc2" id="vs"><img id="vi" alt=""></div>
+ <div class="act"><button id="vp">前へ</button><button id="vz">拡大</button><button class="mk" id="vm">学習済みにする</button><button id="vn">次へ</button></div>
+</div>
+
+<script>
+const DATA={"ch":[{"id":"A","name":"礼法・姿勢・組み方・受身","col":"#3E7D3A"},{"id":"B","name":"手技・腰技","col":"#1F6FB2"},{"id":"C","name":"足技・返し技","col":"#B8472B"},{"id":"D","name":"捨身技","col":"#7A4B8C"},{"id":"E","name":"固技","col":"#A87B1E"},{"id":"F","name":"稽古・指導・計画","col":"#33475B"}],"sheets":[{"k":"J001","ch":"A","t":"立礼","term":"りつれい","lv":"初級","tag":"Ritsu-rei","fig":"J001","w":[{"pct":50,"note":"左右の足に50%ずつ。"},{"pct":50,"note":"左右均等のまま、足の裏全体で支える。"},{"pct":50,"note":"左右均等。直立に戻る。"}],"e":[["首だけを曲げてしまう","「腰から倒して」"],["背中が丸くなる","「頭から腰まで一本の線で」"],["早く頭を上げすぎる","「ひと呼吸待って」"]]},{"k":"J002","ch":"A","t":"座礼","term":"ざれい","lv":"初級","tag":"Za-rei","fig":"J002","w":[{"pct":70,"note":"左膝をつくまで、前の右足に約70%。"},{"pct":50,"note":"正座で左右のすねに均等。"},{"pct":50,"note":"左右均等。お尻はかかとの上。"}],"e":[["お尻が上がる","「お尻はかかとに置いたまま」"],["頭だけが下がる","「背中を長く伸ばして」"],["右膝から座る","「座るときは左、立つときは右から」"]]},{"k":"J003","ch":"A","t":"自然本体","term":"しぜんほんたい","lv":"初級","tag":"Shizen-hontai","fig":"J003","w":[{"pct":50,"note":"左右の足に50%ずつ。"},{"pct":50,"note":"均等のまま、膝をゆるめる。"},{"pct":50,"note":"均等。すぐに動ける状態。"}],"e":[["膝を伸ばしきっている","「膝を軽くゆるめて」"],["肩に力が入る","「息を吐いて肩を下ろして」"],["かかとに体重が乗る","「足の裏全体で立って」"]]},{"k":"J004","ch":"A","t":"右自然体・左自然体","term":"みぎしぜんたい・ひだりしぜんたい","lv":"初級","tag":"Migi / Hidari shizentai","fig":"J004","w":[{"pct":50,"note":"自然本体で左右均等。"},{"pct":50,"note":"右自然体。前後の足に均等。"},{"pct":50,"note":"左自然体。前後の足に均等。"}],"e":[["前足に体重をかけすぎる","「おへそは両足の間に」"],["足が一直線に並ぶ","「横幅も残して」"],["上体が横を向きすぎる","「胸は相手に向けて」"]]},{"k":"J005","ch":"A","t":"自護本体","term":"じごほんたい","lv":"初級","tag":"Jigo-hontai","fig":"J005","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"均等のまま、足の裏全体で支える。"},{"pct":50,"note":"均等。腰を低く保つ。"}],"e":[["上体が前に倒れる","「胸を起こして、腰を真下へ」"],["膝が内側に入る","「膝はつま先の方向へ」"],["ずっと守りの姿勢でいる","「すぐ自然体に戻ろう」"]]},{"k":"J006","ch":"A","t":"組み方","term":"くみかた","lv":"初級","tag":"Kumi-kata","fig":"J006","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"均等のまま、襟を取る。"},{"pct":50,"note":"均等。前後に動ける状態。"}],"e":[["腕を突っ張る","「肘を軽く曲げて」"],["全部の指で強く握る","「小指側で締めて」"],["腰が後ろに引ける","「おへそを相手に向けて」"]]},{"k":"J007","ch":"A","t":"引き手と釣り手","term":"ひきて・つりて","lv":"初級","tag":"Hikite · Tsurite","fig":"J007","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":60,"note":"後ろの左足に約60%。体ごと引く。"},{"pct":60,"note":"左足に約60%。相手を引き出した状態。"}],"e":[["引き手が下に落ちる","「腕時計を見るように」"],["釣り手の手首が折れる","「手首はまっすぐ」"],["片手だけで引く","「両手を同時に」"]]},{"k":"J008","ch":"A","t":"相四つと喧嘩四つ","term":"あいよつ・けんかよつ","lv":"中級","tag":"Ai-yotsu · Kenka-yotsu","fig":"J008","w":[{"pct":50,"note":"相四つ。左右の足に均等。"},{"pct":50,"note":"喧嘩四つ。前後の足に均等。"},{"pct":55,"note":"引き手を取るとき、前足に約55%。"}],"e":[["前足同士がぶつかる","「半歩、位置をずらして」"],["釣り手だけに頼る","「引き手も取りに行こう」"],["腰が引ける","「腰は足の上に」"]]},{"k":"J009","ch":"A","t":"歩み足","term":"あゆみあし","lv":"初級","tag":"Ayumi-ashi","fig":"J009","w":[{"pct":60,"note":"前の左足に約60%。"},{"pct":85,"note":"両足がすれ違うとき、支える左足に約85%。"},{"pct":60,"note":"前に出た右足に約60%。"}],"e":[["足を高く上げる","「紙一枚分だけ浮かせて」"],["頭が上下に動く","「頭は同じ高さで」"],["歩幅が大きすぎる","「小さく、すぐ止まれる幅で」"]]},{"k":"J010","ch":"A","t":"継ぎ足","term":"つぎあし","lv":"初級","tag":"Tsugi-ashi","fig":"J010","w":[{"pct":50,"note":"前後の足に均等。"},{"pct":60,"note":"踏み出した右足に約60%。"},{"pct":50,"note":"左足を引き寄せ、再び均等。"}],"e":[["後ろ足が追い越す","「後ろ足は追い付くだけ」"],["両足がそろってしまう","「足の間を少し残して」"],["体が跳ねる","「畳をするように」"]]},{"k":"J011","ch":"A","t":"体捌き","term":"たいさばき","lv":"中級","tag":"Tai-sabaki","fig":"J011","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":80,"note":"軸の右足に約80%。"},{"pct":50,"note":"両足に均等。膝を曲げる。"}],"e":[["かかとで回る","「足の前側で回って」"],["回る途中で背中が丸まる","「頭を立てて回ろう」"],["膝が伸びて腰が高い","「回りながら膝を曲げて」"]]},{"k":"J012","ch":"A","t":"八方の崩し","term":"はっぽうのくずし","lv":"初級","tag":"Happo-no-kuzushi","fig":"J012","w":[{"pct":60,"note":"前へ崩すとき、自分の後ろ足に約60%。"},{"pct":60,"note":"後ろへ崩すとき、自分の前足に約60%。"},{"pct":60,"note":"横へ崩すとき、動く側の足に約60%。"}],"e":[["腕だけで引っ張る","「体ごと動いて」"],["自分も一緒に崩れる","「自分は膝をゆるめて立って」"],["相手の腰が折れる","「相手を一本の棒のように」"]]},{"k":"J013","ch":"A","t":"作りと掛け","term":"つくり・かけ","lv":"中級","tag":"Tsukuri · Kake","fig":"J022","w":[{"pct":50,"note":"崩し。左右の足に均等。"},{"pct":50,"note":"作り。両足に均等、膝を曲げる。"},{"pct":50,"note":"掛け。両足に均等、つま先側へ移す。"}],"e":[["崩す前に回る","「先に相手のかかとを浮かせて」"],["作りで動きが止まる","「引き手をゆるめないで」"],["投げた後に倒れる","「最後まで自分の足で立って」"]]},{"k":"J014","ch":"A","t":"後ろ受身","term":"うしろうけみ","lv":"初級","tag":"Ushiro-ukemi","fig":"J014","w":[{"pct":50,"note":"しゃがんで両足に均等。"},{"pct":70,"note":"お尻から腰に約70%。"},{"pct":80,"note":"背中の上部に約80%。頭には乗せない。"}],"e":[["頭が畳につく","「帯を見て、あごを引いて」"],["手をついて体を支える","「手ではなく腕全体で打って」"],["腕が広がりすぎる","「脇はこぶし二つ分くらい」"]]},{"k":"J015","ch":"A","t":"横受身","term":"よこうけみ","lv":"初級","tag":"Yoko-ukemi","fig":"J015","w":[{"pct":80,"note":"支える左足に約80%。"},{"pct":60,"note":"右のお尻に約60%。"},{"pct":75,"note":"背中の右側に約75%。頭は浮かせる。"}],"e":[["肘から落ちる","「腕を伸ばして全体で打って」"],["脚が交差する","「足の間を開けて」"],["頭が横に倒れる","「帯の結び目を見て」"]]},{"k":"J016","ch":"A","t":"前受身","term":"まえうけみ","lv":"初級","tag":"Mae-ukemi","fig":"J016","w":[{"pct":60,"note":"両膝に約60%。"},{"pct":50,"note":"倒れる途中。体を一直線に保つ。"},{"pct":65,"note":"両前腕に約65%、残りはつま先。"}],"e":[["手のひらだけで支える","「肘から手まで同時に」"],["お腹が落ちる","「おへそを引き上げて」"],["顔が正面を向いたまま","「顔は横へ」"]]},{"k":"J017","ch":"A","t":"前回り受身","term":"まえまわりうけみ","lv":"中級","tag":"Zenpo-kaiten-ukemi","fig":"J017","w":[{"pct":70,"note":"前の右足に約70%。"},{"pct":70,"note":"右肩の後ろから背中に約70%。頭は畳につけない。"},{"pct":70,"note":"体の左側に約70%。左腕で打つ。"}],"e":[["頭が畳につく","「おへそを見て、頭を入れて」"],["肘が折れて肩から落ちる","「腕を丸い輪にして」"],["最後に脚が交差する","「足を開いて止まって」"]]},{"k":"J018","ch":"A","t":"受身の指導","term":"うけみのしどう","lv":"中級","tag":"Ukemi no shido","fig":"J014","w":[{"pct":50,"note":"低い姿勢で、両足に均等。"},{"pct":70,"note":"お尻から腰に約70%。"},{"pct":80,"note":"背中の上部に約80%。頭には乗せない。"}],"e":[["回数だけを急ぐ","「一回ずつ、形を見よう」"],["全員を同じ段階で進める","「できた人から次の高さへ」"],["疲れても続ける","「あごが上がったら休もう」"]]},{"k":"J019","ch":"A","t":"取と受","term":"とり・うけ","lv":"初級","tag":"Tori · Uke","fig":"J021","w":[{"pct":50,"note":"取は左右の足に均等。"},{"pct":50,"note":"両足に均等。受を支えながら投げる。"},{"pct":50,"note":"両足に均等。膝を曲げて安定する。"}],"e":[["取が引き手を離す","「最後まで袖を持って」"],["受が体を固める","「息を吐いて、受身の準備」"],["受が先に自分から倒れる","「崩されるまで待って」"]]},{"k":"J020","ch":"A","t":"寝技の基本と海老","term":"ねわざのきほん・えび","lv":"初級","tag":"Ne-waza no kihon · Ebi","fig":"J020","w":[{"pct":50,"note":"背中と両足で支える。"},{"pct":60,"note":"右肩に約60%、残りは左足。"},{"pct":60,"note":"体の右側に約60%。"}],"e":[["足だけが動く","「腰を後ろへ運んで」"],["背中が平らなまま","「片方の肩に乗って」"],["手で遠くを押すだけ","「足で押してから手を伸ばして」"]]},{"k":"J021","ch":"B","t":"背負投","term":"せおいなげ","lv":"初級","tag":"Seoi-nage","fig":"J021","w":[{"pct":50,"note":"両足に均等。つま先側に軽く乗る。"},{"pct":65,"note":"両膝を曲げ、足の裏全体で支える。"},{"pct":85,"note":"つま先側へ移しながら前に投げる。"}],"e":[["腰が高く、相手が背中に乗らない","「帯の下まで膝を曲げて」"],["引き手がゆるみ、すき間ができる","「腕時計を見るように引いて」"],["背中を丸めて力で担ごうとする","「胸を張って、膝で持ち上げて」"]]},{"k":"J022","ch":"B","t":"一本背負投","term":"いっぽんせおいなげ","lv":"初級","tag":"Ippon-seoi-nage","fig":"J022","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"両足に均等。膝を曲げて支える。"},{"pct":50,"note":"両足に均等。つま先側へ移す。"}],"e":[["右腕の抱え方が浅い","「肘の内側をわきの下まで」"],["右肩だけで担ぐ","「背中全体につけて」"],["引き手を途中で離す","「袖は最後まで持って」"]]},{"k":"J023","ch":"B","t":"背負落","term":"せおいおとし","lv":"上級","tag":"Seoi-otoshi","fig":"J023","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"両足に均等。背中を密着させる。"},{"pct":60,"note":"前の左足に約60%、残りは右膝。"}],"e":[["崩す前に座り込む","「先に前へ引き出して」"],["膝を畳に強く打つ","「静かに下ろして」"],["相手の真下で止まる","「前に投げ切って」"]]},{"k":"J024","ch":"B","t":"体落","term":"たいおとし","lv":"中級","tag":"Tai-otoshi","fig":"J024","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":70,"note":"曲げた左足に約70%。"},{"pct":60,"note":"左足に約60%、右足はつま先側。"}],"e":[["腰を相手につける","「腰の間を空けて」"],["右脚で払ってしまう","「足は置くだけ、手で投げて」"],["右膝が相手の方を向いて伸び切る","「膝をゆるめ、下に向けて」"]]},{"k":"J025","ch":"B","t":"肩車","term":"かたぐるま","lv":"上級","tag":"Kata-guruma","fig":"J025","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"両足に均等。膝を深く曲げる。"},{"pct":50,"note":"両足に均等。背中を立てて担ぐ。"}],"e":[["背中を丸めて持ち上げる","「胸を張り、膝で立って」"],["相手から遠い","「首を相手の体につけて」"],["引き手がゆるむ","「袖を胸の前に固定して」"]]},{"k":"J026","ch":"B","t":"掬投","term":"すくいなげ","lv":"上級","tag":"Sukui-nage","fig":"J026","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"両足に均等。膝を深く曲げる。"},{"pct":60,"note":"相手の後ろに置いた左足に約60%。"}],"e":[["腰を曲げて腕で持つ","「膝を曲げて、体をつけて」"],["相手の正面に残る","「もっと横へ、後ろへ」"],["高く上げて手を離す","「低く、最後まで支えて」"]]},{"k":"J027","ch":"B","t":"浮落","term":"うきおとし","lv":"上級","tag":"Uki-otoshi","fig":"J027","w":[{"pct":60,"note":"後ろの左足に約60%。"},{"pct":60,"note":"下がりながら左足に約60%。"},{"pct":50,"note":"左膝と右足に均等。上体は立てる。"}],"e":[["腕の力だけで引く","「下がる力で引いて」"],["上体が前に倒れる","「頭を立てて」"],["相手が止まってから引く","「足が出る瞬間に」"]]},{"k":"J028","ch":"B","t":"隅落","term":"すみおとし","lv":"上級","tag":"Sumi-otoshi","fig":"J028","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":70,"note":"踏み込んだ左足に約70%。"},{"pct":80,"note":"前の左足に約80%。"}],"e":[["足をかけてしまう","「足は外側に置くだけ」"],["腕だけで押す","「体ごと前へ」"],["踏み込みが浅い","「相手の足の横まで」"]]},{"k":"J029","ch":"B","t":"帯落","term":"おびおとし","lv":"上級","tag":"Obi-otoshi","fig":"J029","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"両足に均等。膝を曲げる。"},{"pct":60,"note":"相手の後ろに置いた左足に約60%。"}],"e":[["正面から持ち上げようとする","「横から後ろへ入って」"],["体の間が空く","「わき腹に体をつけて」"],["腰を反らせて上げる","「膝の力で上げて」"]]},{"k":"J030","ch":"B","t":"山嵐","term":"やまあらし","lv":"上級","tag":"Yama-arashi","fig":"J030","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":80,"note":"軸の左足に約80%。"},{"pct":95,"note":"左足に約95%。右脚で払う。"}],"e":[["左襟を持って払腰になる","「右手は右襟を握って」"],["足だけで払う","「先に両手で浮かせて」"],["軸足がぐらつく","「左膝をゆるめて」"]]},{"k":"J031","ch":"B","t":"浮腰","term":"うきごし","lv":"初級","tag":"Uki-goshi","fig":"J031","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":60,"note":"踏み込んだ右足に約60%。"},{"pct":60,"note":"ひねりながら左足に約60%。"}],"e":[["前にかがんで担ぐ","「上体は立てたまま」"],["腰を深く入れすぎる","「腰は半分だけ」"],["相手との間が空く","「胸をつけて回って」"]]},{"k":"J032","ch":"B","t":"大腰","term":"おおごし","lv":"初級","tag":"O-goshi","fig":"J032","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"両足に均等。膝を曲げる。"},{"pct":50,"note":"両足に均等。つま先側へ移す。"}],"e":[["腰が帯より高い","「相手の帯の下へ」"],["腰が横にずれる","「相手の真ん中に入って」"],["背中の力で上げる","「膝を伸ばして上げて」"]]},{"k":"J033","ch":"B","t":"腰車","term":"こしぐるま","lv":"中級","tag":"Koshi-guruma","fig":"J033","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"両足に均等。膝を曲げる。"},{"pct":50,"note":"両足に均等。つま先側へ移す。"}],"e":[["首だけを引く","「肩ごと包んで、袖も引いて」"],["腰が浅い","「腰を向こう側まで」"],["一緒に倒れ込む","「最後まで立って」"]]},{"k":"J034","ch":"B","t":"釣込腰","term":"つりこみごし","lv":"中級","tag":"Tsurikomi-goshi","fig":"J034","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"両足に均等。膝を深く曲げる。"},{"pct":50,"note":"両足に均等。つま先側へ移す。"}],"e":[["釣り手が下がる","「襟を上へ持ち上げて」"],["腰が高い","「ももの高さまで低く」"],["しゃがむと背中が丸まる","「胸を張って下がって」"]]},{"k":"J035","ch":"B","t":"袖釣込腰","term":"そでつりこみごし","lv":"上級","tag":"Sode-tsurikomi-goshi","fig":"J035","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"両足に均等。膝を曲げる。"},{"pct":50,"note":"両足に均等。つま先側へ移す。"}],"e":[["右手が低い","「袖を天井へ」"],["両手を下に引く","「右は上、左は前へ」"],["腰が遠い","「お尻をももにつけて」"]]},{"k":"J036","ch":"B","t":"払腰","term":"はらいごし","lv":"中級","tag":"Harai-goshi","fig":"J036","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":80,"note":"軸の左足に約80%。"},{"pct":95,"note":"左足に約95%。右脚で払う。"}],"e":[["足だけで払う","「先に胸と腰をつけて」"],["脚が相手の股の間に入る","「相手の右ももの外側から前へ」"],["前に倒れ込む","「軸足で立って」"]]},{"k":"J037","ch":"B","t":"釣腰","term":"つりごし","lv":"上級","tag":"Tsuri-goshi","fig":"J037","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":50,"note":"両足に均等。膝を曲げる。"},{"pct":50,"note":"両足に均等。つま先側へ移す。"}],"e":[["腕の力だけで吊る","「膝で持ち上げて」"],["帯だけを引く","「引き手も一緒に」"],["上体を反らせる","「腰を相手の下に入れて」"]]},{"k":"J038","ch":"B","t":"跳腰","term":"はねごし","lv":"上級","tag":"Hane-goshi","fig":"J038","w":[{"pct":50,"note":"左右の足に均等。"},{"pct":80,"note":"軸の左足に約80%。"},{"pct":95,"note":"左足に約95%。右脚で跳ねる。"}],"e":[["右脚を伸ばして払う","「膝を曲げたまま」"],["脚だけで跳ねる","「腰と脚を一緒に」"],["軸の膝が伸びたまま","「一度沈んでから伸びて」"]]},{"k":"J039","ch":"B","t":"移腰","term":"うつりごし","lv":"上級","tag":"Utsuri-goshi","fig":"J039","w":[{"pct":50,"note":"両足に均等。腰を落とす。"},{"pct":50,"note":"両足に均等。真上に浮かせる。"},{"pct":60,"note":"腰を移した左足に約60%。"}],"e":[["腕だけで持ち上げる","「腹をつけて、膝で上げて」"],["腰を移す前に落とす","「浮かせて、腰を下へ」"],["受けるのが遅い","「入る前に腰を落として」"]]},{"k":"J040","ch":"B","t":"後腰","term":"うしろごし","lv":"上級","tag":"Ushiro-goshi","fig":"J040","w":[{"pct":50,"note":"両足に均等。腰を落とす。"},{"pct":50,"note":"両足に均等。膝を伸ばす。"},{"pct":50,"note":"両足に均等。膝をゆるめて支える。"}],"e":[["背中を反らせて投げる","「膝で上げて、前に下ろして」"],["相手と離れている","「おへそをつけて」"],["自分の足の上に落とす","「足を引いて場所を空けて」"]]},{"k":"J041","ch":"C","t":"出足払","term":"であしはらい","lv":"初級","tag":"De-ashi-harai","fig":"J041","w":[{"pct":55,"note":"両足で歩きながら、やや右足へ。"},{"pct":90,"note":"右足を軸に立つ。"},{"pct":95,"note":"右足一本で払い切る。"}],"e":[["すねを蹴ってしまう","「足の裏を当てて」"],["体重が乗ってから払う","「着く前に払って」"],["足だけで払う","「手と足を同時に」"]]},{"k":"J042","ch":"C","t":"膝車","term":"ひざぐるま","lv":"初級","tag":"Hiza-guruma","fig":"J042","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":85,"note":"内に向けた右足に乗る。"},{"pct":95,"note":"右足で立ったまま体を開く。"}],"e":[["膝を強く蹴る","「当てるだけ、押さないで」"],["腰が引けて届かない","「腰を前に伸ばして」"],["手が止まる","「ハンドルを大きく回して」"]]},{"k":"J043","ch":"C","t":"支釣込足","term":"ささえつりこみあし","lv":"初級","tag":"Sasae-tsurikomi-ashi","fig":"J043","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":85,"note":"右足に乗り、左足は支えるだけ。"},{"pct":95,"note":"右足で立ち、体を左へ開く。"}],"e":[["足首を蹴る、払う","「止めるだけでいい」"],["下を見て腰が引ける","「胸を張って前を見て」"],["手で下に引く","「先に釣り上げて」"]]},{"k":"J044","ch":"C","t":"大外刈","term":"おおそとがり","lv":"初級","tag":"O-soto-gari","fig":"J044","w":[{"pct":50,"note":"両足から左足へ移し始める。"},{"pct":85,"note":"踏み込んだ左足に乗る。"},{"pct":90,"note":"左足一本で刈り切る。"}],"e":[["踏み込みが浅い","「相手の足の横まで」"],["上体が後ろに残る","「お辞儀をするように」"],["かかとで蹴る","「膝裏どうしを合わせて」"]]},{"k":"J045","ch":"C","t":"大内刈","term":"おおうちがり","lv":"初級","tag":"O-uchi-gari","fig":"J045","w":[{"pct":50,"note":"右足へ踏み込む。"},{"pct":80,"note":"引きつけた左足に乗る。"},{"pct":85,"note":"左足で前へ押し進む。"}],"e":[["脚を真上に上げる","「畳に円を描いて」"],["胸が離れる","「胸で押して」"],["上から倒れ込む","「手で支えて下りて」"]]},{"k":"J046","ch":"C","t":"小外刈","term":"こそとがり","lv":"中級","tag":"Ko-soto-gari","fig":"J046","w":[{"pct":50,"note":"両足で相手の横へ動く。"},{"pct":85,"note":"右足を軸に立つ。"},{"pct":90,"note":"右足一本で刈り切る。"}],"e":[["横から蹴る","「かかとの後ろから」"],["正面から入る","「右横に回って」"],["刈りが高い","「畳すれすれに」"]]},{"k":"J047","ch":"C","t":"小内刈","term":"こうちがり","lv":"初級","tag":"Ko-uchi-gari","fig":"J047","w":[{"pct":50,"note":"右足へ踏み込む。"},{"pct":80,"note":"引きつけた左足に乗る。"},{"pct":85,"note":"左足で前へ押し進む。"}],"e":[["足の甲で蹴る","「足の裏ですくって」"],["刈る足が高く上がる","「畳をこするように」"],["手を使わない","「押しながら刈って」"]]},{"k":"J048","ch":"C","t":"送足払","term":"おくりあしはらい","lv":"中級","tag":"Okuri-ashi-harai","fig":"J048","w":[{"pct":50,"note":"両足で横へ進む。"},{"pct":85,"note":"右足に乗って払い始める。"},{"pct":95,"note":"右足一本で両足を払う。"}],"e":[["片足しか動かない","「両足をそろえて送って」"],["動きと逆に払う","「進む方向へ」"],["浮かせずに払う","「持ち上げてから払って」"]]},{"k":"J049","ch":"C","t":"内股","term":"うちまた","lv":"中級","tag":"Uchi-mata","fig":"J049","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":90,"note":"曲げた左足一本に乗る。"},{"pct":95,"note":"左足を伸ばして支える。"}],"e":[["股の中央を蹴り上げる","「内ももに当てて」"],["頭から突っ込む","「顔は左、頭を畳につけない」"],["軸足が遠い","「足を近くまで回して」"]]},{"k":"J050","ch":"C","t":"小外掛","term":"こそとがけ","lv":"中級","tag":"Ko-soto-gake","fig":"J050","w":[{"pct":50,"note":"両足で近づく。"},{"pct":75,"note":"右足に乗って左足を掛ける。"},{"pct":80,"note":"右足で畳を押す。"}],"e":[["足を払ってしまう","「掛けて止めて」"],["胸が離れる","「すき間をなくして」"],["膝の横に体を落とす","「膝に乗らないで」"]]},{"k":"J051","ch":"C","t":"足車","term":"あしぐるま","lv":"中級","tag":"Ashi-guruma","fig":"J051","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":90,"note":"回した左足一本に乗る。"},{"pct":95,"note":"左足で立ち、体を左へひねる。"}],"e":[["腰を当ててしまう","「腰は離したまま」"],["脚で膝を強く押す","「置くだけ、手で回して」"],["右膝が曲がる","「脚を棒のように」"]]},{"k":"J052","ch":"C","t":"払釣込足","term":"はらいつりこみあし","lv":"中級","tag":"Harai-tsurikomi-ashi","fig":"J052","w":[{"pct":50,"note":"両足で相手を追う。"},{"pct":85,"note":"踏み込んだ右足に乗る。"},{"pct":95,"note":"右足一本で腰を送る。"}],"e":[["すねを蹴る","「足の裏で足首を」"],["払うのが遅い","「足が離れる瞬間に」"],["手が下がる","「目の高さで釣って」"]]},{"k":"J053","ch":"C","t":"大車","term":"おおぐるま","lv":"上級","tag":"O-guruma","fig":"J053","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":90,"note":"左足一本に乗る。"},{"pct":95,"note":"左足で立って脚を振り上げる。"}],"e":[["脚が低い","「太ももより上に」"],["腰に乗せて払腰になる","「すき間を残して」"],["軸足がふらつく","「膝を軽く曲げて」"]]},{"k":"J054","ch":"C","t":"大外車","term":"おおそとぐるま","lv":"上級","tag":"O-soto-guruma","fig":"J054","w":[{"pct":50,"note":"両足から左足へ移す。"},{"pct":85,"note":"深く踏んだ左足に乗る。"},{"pct":90,"note":"左足一本で支えて回す。"}],"e":[["右脚しか捕らえない","「左脚の後ろまで」"],["踏み込みが浅い","「もう半歩深く」"],["勢いで落とす","「引き手で支えて」"]]},{"k":"J055","ch":"C","t":"大外落","term":"おおそとおとし","lv":"中級","tag":"O-soto-otoshi","fig":"J055","w":[{"pct":50,"note":"両足から左足へ移す。"},{"pct":75,"note":"左足に乗り、右脚を上げる。"},{"pct":60,"note":"左足を主に、右足も畳につく。"}],"e":[["脚を刈り上げる","「上げずに下ろして」"],["相手の膝に脚を落とす","「ももに当てて」"],["腰が浮く","「一緒に沈んで」"]]},{"k":"J056","ch":"C","t":"燕返","term":"つばめがえし","lv":"上級","tag":"Tsubame-gaeshi","fig":"J056","w":[{"pct":60,"note":"左足に多めに乗る。"},{"pct":95,"note":"左足一本でかわす。"},{"pct":95,"note":"左足で立ったまま払う。"}],"e":[["足を高く上げてよける","「膝だけ曲げて」"],["待ちすぎて遅れる","「通ったらすぐ」"],["上体が倒れる","「頭の高さはそのまま」"]]},{"k":"J057","ch":"C","t":"大外返","term":"おおそとがえし","lv":"中級","tag":"O-soto-gaeshi","fig":"J057","w":[{"pct":60,"note":"腰を落とし、左足で支える。"},{"pct":80,"note":"踏み直した左足に移す。"},{"pct":90,"note":"左足一本で刈る。"}],"e":[["上体が反る","「あごを引いて前へ」"],["足だけで返す","「先に手で崩して」"],["受けたまま止まる","「受けたらすぐ」"]]},{"k":"J058","ch":"C","t":"大内返","term":"おおうちがえし","lv":"上級","tag":"O-uchi-gaeshi","fig":"J058","w":[{"pct":60,"note":"両足から右足へ移す。"},{"pct":85,"note":"右足を軸に立つ。"},{"pct":95,"note":"右足一本で払い返す。"}],"e":[["後ろへ下がる","「右足で立って回って」"],["刈られてから動く","「触れた瞬間に」"],["脚だけ振る","「引き手を先に」"]]},{"k":"J059","ch":"C","t":"内股返","term":"うちまたがえし","lv":"上級","tag":"Uchi-mata-gaeshi","fig":"J059","w":[{"pct":55,"note":"両足で低く受ける。"},{"pct":85,"note":"右足に移して左脚を掛ける。"},{"pct":80,"note":"右足で支えて刈る。"}],"e":[["体が前へ折れる","「背すじを立てて」"],["つかまえる前に刈る","「密着が先」"],["膝を横から押す","「すねの低い所へ」"]]},{"k":"J060","ch":"C","t":"払腰返","term":"はらいごしがえし","lv":"上級","tag":"Harai-goshi-gaeshi","fig":"J060","w":[{"pct":55,"note":"両足で低く止める。"},{"pct":85,"note":"右足に移して左足を掛ける。"},{"pct":80,"note":"右足で支えて刈る。"}],"e":[["腰が高いまま受ける","「帯より低く」"],["腕の力だけで引く","「胸をつけて足で刈る」"],["一緒に倒れ込む","「足を引いて支えて」"]]},{"k":"J061","ch":"D","t":"捨身技の原理","term":"すてみわざ","lv":"初級","tag":"Sutemi-waza","fig":"J061","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":60,"note":"両足で支えながら腰を下ろす。"},{"pct":90,"note":"背中または体の横を畳につく。"}],"e":[["崩さずに座る","「崩してから捨てて」"],["遠くに倒れる","「相手の足元へ」"],["頭が後ろへ倒れる","「帯の結び目を見て」"]]},{"k":"J062","ch":"D","t":"巴投","term":"ともえなげ","lv":"中級","tag":"Tomoe-nage","fig":"J062","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":70,"note":"踏み込んだ左足に乗る。"},{"pct":85,"note":"丸めた背中を畳につく。"}],"e":[["腹を蹴る","「当ててから伸ばして」"],["腰が遠い","「かかとの近くに座って」"],["手を離す","「最後まで引いて」"]]},{"k":"J063","ch":"D","t":"隅返","term":"すみがえし","lv":"中級","tag":"Sumi-gaeshi","fig":"J063","w":[{"pct":50,"note":"両足で低く構える。"},{"pct":70,"note":"進めた左足に乗る。"},{"pct":85,"note":"丸めた背中を畳につく。"}],"e":[["股の中央に当てる","「内ももに掛けて」"],["座り込んで止まる","「そのまま転がって」"],["引き手がゆるむ","「わきを締めて引いて」"]]},{"k":"J064","ch":"D","t":"引込返","term":"ひきこみがえし","lv":"上級","tag":"Hikikomi-gaeshi","fig":"J064","w":[{"pct":50,"note":"両足で低く立つ。"},{"pct":70,"note":"左足で支えて腰を下ろす。"},{"pct":85,"note":"丸めた背中を畳につく。"}],"e":[["首を抱えてしまう","「首ではなく帯を持って」"],["帯を引かずに倒れる","「引いてから下りて」"],["相手の頭が下敷き","「頭の横を空けて」"]]},{"k":"J065","ch":"D","t":"俵返","term":"たわらがえし","lv":"上級","tag":"Tawara-gaeshi","fig":"J065","w":[{"pct":60,"note":"両足で低く支える。"},{"pct":75,"note":"両足で畳を押す。"},{"pct":85,"note":"肩と背中を畳につく。"}],"e":[["首を抱える","「腕は必ず胴に」"],["頭から落とす","「背中で下ろして」"],["腰の力だけで上げる","「膝を使って」"]]},{"k":"J066","ch":"D","t":"裏投","term":"うらなげ","lv":"上級","tag":"Ura-nage","fig":"J066","w":[{"pct":55,"note":"両足で横に踏み込む。"},{"pct":95,"note":"両足で相手を持ち上げる。"},{"pct":85,"note":"肩と背中を畳につく。"}],"e":[["腰が高い","「相手の帯の下へ」"],["腕で持ち上げる","「へそを前に出して」"],["頭が反る","「あごを引いて」"]]},{"k":"J067","ch":"D","t":"横落","term":"よこおとし","lv":"上級","tag":"Yoko-otoshi","fig":"J067","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":70,"note":"右足で支えて下りる。"},{"pct":85,"note":"体の左側を畳につく。"}],"e":[["脚で足首を蹴る","「畳を滑らせて」"],["前へ引いてしまう","「真横へ」"],["ひじをつく","「体の横から下りて」"]]},{"k":"J068","ch":"D","t":"谷落","term":"たにおとし","lv":"中級","tag":"Tani-otoshi","fig":"J068","w":[{"pct":50,"note":"両足で横へ動く。"},{"pct":70,"note":"右足で支えて下りる。"},{"pct":85,"note":"左の腰を畳につく。"}],"e":[["膝の横に落ちる","「脚は畳、腰は横へ」"],["正面から入る","「先に横へ回って」"],["手を使わない","「引き手を真下へ」"]]},{"k":"J069","ch":"D","t":"跳巻込","term":"はねまきこみ","lv":"上級","tag":"Hane-makikomi","fig":"J069","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":90,"note":"左足一本で跳ね上げる。"},{"pct":75,"note":"転がる体の左側に乗る。"}],"e":[["脚が伸びて払巻込になる","「膝はくの字に」"],["早く倒れ込む","「浮かせてから巻いて」"],["相手の胸に落ちる","「横へ転がって」"]]},{"k":"J070","ch":"D","t":"外巻込","term":"そとまきこみ","lv":"中級","tag":"Soto-makikomi","fig":"J070","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":65,"note":"両足で踏んで体を回す。"},{"pct":75,"note":"転がる体の左側に乗る。"}],"e":[["引き手がゆるむ","「腹に巻きつけて」"],["腕だけで巻く","「へそから回って」"],["真下につぶれる","「前へ大きく転がって」"]]},{"k":"J071","ch":"D","t":"浮技","term":"うきわざ","lv":"上級","tag":"Uki-waza","fig":"J071","w":[{"pct":50,"note":"両足で低く構える。"},{"pct":70,"note":"右足で支えて体を開く。"},{"pct":85,"note":"体の左側を畳につく。"}],"e":[["真横へ落とす","「前すみへ大きく」"],["座って止まる","「体を開いて伸びて」"],["膝に脚が当たる","「足先を畳に置いて」"]]},{"k":"J072","ch":"D","t":"横分","term":"よこわかれ","lv":"上級","tag":"Yoko-wakare","fig":"J072","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":70,"note":"両足で支えて腰を下ろす。"},{"pct":85,"note":"背中と体の左側を畳につく。"}],"e":[["足首を横から打つ","「前に置くだけ」"],["体が丸くなる","「丸太のように伸びて」"],["手が止まる","「最後まで引いて」"]]},{"k":"J073","ch":"D","t":"横車","term":"よこぐるま","lv":"上級","tag":"Yoko-guruma","fig":"J073","w":[{"pct":55,"note":"両足で横に踏み込む。"},{"pct":65,"note":"左足で支えて滑り込む。"},{"pct":85,"note":"体の左側を畳につく。"}],"e":[["力で持ち上げる","「下へ滑り込んで」"],["脚が浅い","「奥まで伸ばして」"],["抱えた手が離れる","「腰に腕を残して」"]]},{"k":"J074","ch":"D","t":"横掛","term":"よこがけ","lv":"上級","tag":"Yoko-gake","fig":"J074","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":85,"note":"右足を軸に払い始める。"},{"pct":85,"note":"体の左側を畳につく。"}],"e":[["先に自分だけ倒れる","「二人同時に」"],["くるぶしを蹴る","「足の裏で押して」"],["腰が曲がる","「体をまっすぐ」"]]},{"k":"J075","ch":"D","t":"抱分","term":"だきわかれ","lv":"上級","tag":"Daki-wakare","fig":"J075","w":[{"pct":60,"note":"両足で後ろから支える。"},{"pct":70,"note":"両足で畳を押して浮かせる。"},{"pct":85,"note":"体の横を畳につく。"}],"e":[["首や胸を締める","「腕は腹の高さに」"],["真後ろへ反り投げる","「横へ転がって」"],["すき間がある","「胸を背中につけて」"]]},{"k":"J076","ch":"D","t":"内巻込","term":"うちまきこみ","lv":"上級","tag":"Uchi-makikomi","fig":"J076","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":65,"note":"両足で踏んで腰を出す。"},{"pct":75,"note":"転がる体の左側に乗る。"}],"e":[["肩に担いだまま倒れる","「腰を外へ出して」"],["頭から突っ込む","「あごを引いて横へ」"],["腕の抱えが浅い","「ひじの奥ではさんで」"]]},{"k":"J077","ch":"D","t":"払巻込","term":"はらいまきこみ","lv":"中級","tag":"Harai-makikomi","fig":"J077","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":90,"note":"左足一本で払う。"},{"pct":75,"note":"転がる体の左側に乗る。"}],"e":[["脚が間に入る","「外側を通して」"],["払わずに倒れる","「払ってから巻いて」"],["相手の上に落ちる","「肩から横へ転がって」"]]},{"k":"J078","ch":"D","t":"内股巻込","term":"うちまたまきこみ","lv":"上級","tag":"Uchi-mata-makikomi","fig":"J078","w":[{"pct":50,"note":"両足に均等に立つ。"},{"pct":90,"note":"左足一本で跳ね上げる。"},{"pct":75,"note":"転がる体の左側に乗る。"}],"e":[["頭から畳へ入る","「顔は左、肩から転がって」"],["脚が外側へ出る","「内ももに当てて」"],["巻くのが早い","「上げてから巻いて」"]]},{"k":"J079","ch":"D","t":"大外巻込","term":"おおそとまきこみ","lv":"上級","tag":"O-soto-makikomi","fig":"J079","w":[{"pct":50,"note":"両足から左足へ移す。"},{"pct":85,"note":"左足一本で刈る。"},{"pct":70,"note":"転がる体の左側に乗る。"}],"e":[["刈らずに倒れる","「脚が先、巻きは後」"],["胸の上に落ちる","「相手の横へ転がって」"],["引き手を離す","「頭を守って引いて」"]]},{"k":"J080","ch":"D","t":"小内巻込","term":"こうちまきこみ","lv":"上級","tag":"Ko-uchi-makikomi","fig":"J080","w":[{"pct":50,"note":"両足で低く入る。"},{"pct":75,"note":"左足で前へ押す。"},{"pct":70,"note":"相手の横へ体を預ける。"}],"e":[["頭が下がる","「顔を上げて横へ」"],["脚が浅い","「ふくらはぎまで掛けて」"],["膝に乗る","「膝ではなく前へ押して」"]]},{"k":"J081","ch":"E","t":"袈裟固","term":"けさがため","lv":"初級","tag":"Kesa-gatame","fig":"J081","w":[{"pct":40,"note":"相手の胸にかける割合。腰を下ろす前。"},{"pct":60,"note":"わきに腰を寄せ、胸をかぶせる。"},{"pct":75,"note":"胸と体側で抑える。残りは腰と両脚。"}],"e":[["腰が離れ、すき間に膝を入れられる","「わきの下に腰をつけて」"],["相手の右腕が抜ける","「そでを引いて、わきを締めて」"],["上体が後ろに反り、返される","「頭を低く、胸を合わせて」"]]},{"k":"J082","ch":"E","t":"崩袈裟固","term":"くずれけさがため","lv":"初級","tag":"Kuzure-kesa-gatame","fig":"J082","w":[{"pct":40,"note":"相手の胸にかける割合。形を作る段階。"},{"pct":60,"note":"右腕を差し、胸を近づける。"},{"pct":75,"note":"胸で抑え、右手で横揺れを支える。"}],"e":[["右わきが開き、胸が浮く","「相手の左わきまで深く差して」"],["左わきの挟みがゆるむ","「そでをおなかへ引いて」"],["両脚がそろって転がされる","「脚は大きく前後に」"]]},{"k":"J083","ch":"E","t":"後袈裟固","term":"うしろけさがため","lv":"中級","tag":"Ushiro-kesa-gatame","fig":"J083","w":[{"pct":35,"note":"相手の胸にかける割合。座る段階。"},{"pct":55,"note":"体側を胸に近づける。"},{"pct":70,"note":"体側で胸を抑え、両脚で支える。"}],"e":[["腹の方へ寄りすぎて返される","「胸の上を抑えて」"],["右腕の抱えが浅い","「ひじの上まで深く抱えて」"],["相手の脚の動きを見ていない","「足の動きに目を配って」"]]},{"k":"J084","ch":"E","t":"肩固","term":"かたがため","lv":"中級","tag":"Kata-gatame","fig":"J084","w":[{"pct":40,"note":"相手の肩と胸にかける割合。"},{"pct":60,"note":"頭を下げ、腕と首を挟む。"},{"pct":75,"note":"伸ばした左脚で押し、肩へ乗せる。"}],"e":[["頭が浮き、相手の腕が抜ける","「耳を腕につけて」"],["右膝が体側から離れる","「膝で横をふさいで」"],["首だけを強く締め上げる","「腕ごと抱えて、肩を抑えて」"]]},{"k":"J085","ch":"E","t":"上四方固","term":"かみしほうがため","lv":"初級","tag":"Kami-shiho-gatame","fig":"J085","w":[{"pct":30,"note":"相手の胸にかける割合。膝で支える。"},{"pct":60,"note":"帯を引き、胸を密着させる。"},{"pct":75,"note":"胸の中央に乗り、膝は軽く支える。"}],"e":[["腰が高く、すき間ができる","「お尻を下げて」"],["わきが開いて腕を抜かれる","「ひじを締めて帯を引いて」"],["体が左右に偏る","「おへそを相手の頭の線に」"]]},{"k":"J086","ch":"E","t":"崩上四方固","term":"くずれかみしほうがため","lv":"中級","tag":"Kuzure-kami-shiho-gatame","fig":"J086","w":[{"pct":35,"note":"相手の胸にかける割合。位置を決める。"},{"pct":60,"note":"腕を差し、斜めに胸を合わせる。"},{"pct":75,"note":"右胸へ乗せ、両膝で横揺れを支える。"}],"e":[["相手の右腕が自由なまま","「先に右腕を制して」"],["膝が近すぎて転がされる","「膝を広く、腰を低く」"],["胸が浮いて腕だけで抑える","「胸で抑えて、手で引いて」"]]},{"k":"J087","ch":"E","t":"横四方固","term":"よこしほうがため","lv":"初級","tag":"Yoko-shiho-gatame","fig":"J087","w":[{"pct":30,"note":"相手の胴にかける割合。膝で支える。"},{"pct":60,"note":"両手を差し、胸を合わせる。"},{"pct":75,"note":"胸で抑え、膝を体側に寄せる。"}],"e":[["腰が高く、膝を入れられる","「腰を落として、膝を寄せて」"],["首の下の手がゆるい","「襟を握って引きつけて」"],["前に乗りすぎて返される","「胸は相手の真ん中に」"]]},{"k":"J088","ch":"E","t":"縦四方固","term":"たてしほうがため","lv":"中級","tag":"Tate-shiho-gatame","fig":"J088","w":[{"pct":40,"note":"相手の胴にかける割合。膝で支える。"},{"pct":60,"note":"胸を合わせ、腕を挟む。"},{"pct":80,"note":"胸と腰を低く乗せる。"}],"e":[["腰が高く、橋で返される","「腰を沈めて」"],["相手の右腕が自由","「頭で腕を挟んで」"],["膝が開いて脚を絡まれる","「膝で胴を挟んで」"]]},{"k":"J089","ch":"E","t":"浮固","term":"うきがため","lv":"上級","tag":"Uki-gatame","fig":"J089","w":[{"pct":30,"note":"相手の胴にかける割合。まだ後ろ寄り。"},{"pct":55,"note":"上体を起こし、前へ移る。"},{"pct":70,"note":"胴に乗せ、両足で釣り合いを取る。"}],"e":[["起きる途中で腕が抜ける","「腕を胸に抱いたまま」"],["後ろに重心が残る","「おへそを前へ運んで」"],["ひじを強く伸ばしてしまう","「極めずに、抑えて」"]]},{"k":"J090","ch":"E","t":"裏固","term":"うらがため","lv":"上級","tag":"Ura-gatame","fig":"J090","w":[{"pct":30,"note":"相手にかける割合。横につく段階。"},{"pct":50,"note":"回りながら背中を合わせる。"},{"pct":65,"note":"背中で抑え、両足で支える。"}],"e":[["途中で手が離れる","「腕と脚を最後まで持って」"],["背中が浮いて逃げられる","「背中をぴったりつけて」"],["腹側に寄りすぎて返される","「足を動かして位置を直して」"]]},{"k":"J091","ch":"E","t":"並十字絞","term":"なみじゅうじじめ","lv":"中級","tag":"Nami-juji-jime","fig":"J091","w":[{"pct":40,"note":"相手の胴にかける割合。上体は起こす。"},{"pct":55,"note":"襟を深く握り、前へ寄る。"},{"pct":70,"note":"上体を低くし、体重で支える。"}],"e":[["握りが浅く、すき間がある","「耳の下まで深く握って」"],["親指が外に出ている","「両手とも親指は中」"],["腕の力だけで急に絞める","「ゆっくり、体を近づけて」"]]},{"k":"J092","ch":"E","t":"逆十字絞","term":"ぎゃくじゅうじじめ","lv":"中級","tag":"Gyaku-juji-jime","fig":"J092","w":[{"pct":60,"note":"自分の背中で支える割合。"},{"pct":50,"note":"腰を寄せ、脚で引きつける。"},{"pct":40,"note":"肩で支え、相手を胸へ引く。"}],"e":[["相手との間が空く","「脚で引き寄せて」"],["手のひらが下を向く","「両手とも手のひらは上」"],["ひじが閉じて力が逃げる","「ひじを開いて胸へ」"]]},{"k":"J093","ch":"E","t":"片十字絞","term":"かたじゅうじじめ","lv":"中級","tag":"Kata-juji-jime","fig":"J093","w":[{"pct":40,"note":"相手の胴にかける割合。上体は起こす。"},{"pct":55,"note":"右手を交差させ、前へ寄る。"},{"pct":70,"note":"上体を低くし、体重で支える。"}],"e":[["左右とも同じ握りになる","「左は四指、右は親指が中」"],["先の手が浅い","「最初の手を一番深く」"],["上体が高く、腕を外される","「おでこを畳へ近づけて」"]]},{"k":"J094","ch":"E","t":"裸絞","term":"はだかじめ","lv":"中級","tag":"Hadaka-jime","fig":"J094","w":[{"pct":50,"note":"つま先を立てた足と膝に半分ずつ。"},{"pct":60,"note":"胸を合わせ、膝側で支える。"},{"pct":70,"note":"少し下がり、後ろの膝側へ移す。"}],"e":[["胸と背中が離れる","「背中にぴったりついて」"],["あごの上から力をかける","「あごの上では行わない」"],["首をひねるように引く","「ひねらず、まっすぐ後ろへ」"]]},{"k":"J095","ch":"E","t":"送襟絞","term":"おくりえりじめ","lv":"中級","tag":"Okuri-eri-jime","fig":"J095","w":[{"pct":50,"note":"つま先を立てた足と膝に半分ずつ。"},{"pct":60,"note":"襟を取り、胸で支える。"},{"pct":70,"note":"少し下がり、後ろの膝側へ移す。"}],"e":[["右手の握りが浅い","「左手で襟を送って、深く」"],["左手が止まっている","「左手は下へ引き続けて」"],["相手が前かがみのまま","「胸を合わせて、少し後ろへ」"]]},{"k":"J096","ch":"E","t":"片羽絞","term":"かたはじめ","lv":"中級","tag":"Kata-ha-jime","fig":"J096","w":[{"pct":50,"note":"つま先を立てた足と膝に半分ずつ。"},{"pct":60,"note":"左腕をすくい、胸で支える。"},{"pct":70,"note":"体を開き、後ろの膝側へ移す。"}],"e":[["すくい上げが低い","「相手のひじを肩より上へ」"],["左手で首を強く前へ押す","「押さずに、差し入れるだけ」"],["右手がゆるむ","「右手を先に決めて」"]]},{"k":"J097","ch":"E","t":"腕緘","term":"うでがらみ","lv":"中級","tag":"Ude-garami","fig":"J097","w":[{"pct":50,"note":"相手の胸にかける割合。"},{"pct":65,"note":"手首を固定し、胸を寄せる。"},{"pct":70,"note":"胸で抑え続け、腕だけを動かす。"}],"e":[["相手の手首が畳から浮く","「手の甲を畳につけて」"],["胸が浮いて逃げられる","「胸で抑えてから腕」"],["勢いよくひねる","「ゆっくり、少しずつ」"]]},{"k":"J098","ch":"E","t":"腕挫十字固","term":"うでひしぎじゅうじがため","lv":"中級","tag":"Ude-hishigi-juji-gatame","fig":"J098","w":[{"pct":70,"note":"両足で支える割合。しゃがむ段階。"},{"pct":50,"note":"腰を肩のそばへ下ろす。"},{"pct":30,"note":"背中で支え、腰を少し上げる。"}],"e":[["腰が肩から遠い","「かかとの近くに座って」"],["膝が開き、ひじが抜ける","「膝を締めて」"],["親指の向きが横になる","「親指は天井へ」"]]},{"k":"J099","ch":"E","t":"腕挫腕固","term":"うでひしぎうでがため","lv":"中級","tag":"Ude-hishigi-ude-gatame","fig":"J099","w":[{"pct":50,"note":"両膝に均等にかける。"},{"pct":60,"note":"右膝を寄せ、相手の体側を止める。"},{"pct":65,"note":"膝で支え、上体を少し回す。"}],"e":[["手がひじから上腕へずれる","「ひじの真上に手を重ねて」"],["手首の挟みがゆるい","「首を倒して手首を挟んで」"],["手の力だけで押す","「胸へ引いて、体で回して」"]]},{"k":"J100","ch":"E","t":"腕挫膝固","term":"うでひしぎひざがため","lv":"上級","tag":"Ude-hishigi-hiza-gatame","fig":"J100","w":[{"pct":80,"note":"両膝で支える割合。"},{"pct":40,"note":"後ろへ倒れ、背中へ移す。"},{"pct":20,"note":"背中と体側で支え、膝を使う。"}],"e":[["わきの挟みが浅い","「手首まで深く挟んで」"],["相手が起きたまま","「足で押して、手で引いて」"],["膝がひじからずれる","「ひじの上に手、その上に膝」"]]},{"k":"J101","ch":"E","t":"腕挫腋固","term":"うでひしぎわきがため","lv":"上級","tag":"Ude-hishigi-waki-gatame","fig":"J101","w":[{"pct":50,"note":"両膝に均等にかける。"},{"pct":60,"note":"相手に近い左側へ移す。"},{"pct":60,"note":"自分の膝で支え、相手に落とさない。"}],"e":[["一気に体重を浴びせる","「自分の膝で支えて」"],["わきが肩の方へずれる","「ひじの上にわき」"],["手首が下がる","「手首を胸につけて」"]]},{"k":"J102","ch":"E","t":"腕挫三角固","term":"うでひしぎさんかくがため","lv":"上級","tag":"Ude-hishigi-sankaku-gatame","fig":"J102","w":[{"pct":80,"note":"自分の背中で支える割合。"},{"pct":70,"note":"腰を近づけ、脚を組む。"},{"pct":60,"note":"肩と背中で支え、腰を上げる。"}],"e":[["足首ではなく足先で組む","「膝の裏に足首を入れて」"],["腰が遠く、三角がゆるむ","「腰を寄せてから組んで」"],["首を強く締め続ける","「脚は固定、ひじを制して」"]]},{"k":"J103","ch":"F","t":"打込","term":"うちこみ","lv":"初級","tag":"Uchikomi","fig":"J103","w":[{"pct":50,"note":"両足に均等。つま先側に軽く乗る。"},{"pct":60,"note":"両膝を曲げ、つま先側で支える。"},{"pct":50,"note":"元の位置で両足に均等に戻す。"}],"e":[["崩さずに体だけ入る","「先に引いて、それから足」"],["速さを優先して形が乱れる","「まず正確に、次に速く」"],["戻るたびに足の位置が変わる","「同じ場所に戻って」"]]},{"k":"J104","ch":"F","t":"投込","term":"なげこみ","lv":"中級","tag":"Nagekomi","fig":"J021","w":[{"pct":50,"note":"両足に均等。"},{"pct":65,"note":"両膝を曲げ、足の裏全体で支える。"},{"pct":80,"note":"つま先側へ移し、投げ終わりは安定させる。"}],"e":[["引き手を途中で離す","「最後まで引いて、守って」"],["投げた後に相手の上へ倒れる","「立って終わって」"],["疲れても回数を続ける","「形が崩れたら休む」"]]},{"k":"J105","ch":"F","t":"約束稽古","term":"やくそくげいこ","lv":"初級","tag":"Yakusoku-geiko","fig":"J041","w":[{"pct":50,"note":"両足に均等。自然体で組む。"},{"pct":70,"note":"動く方向の足へ移す。"},{"pct":80,"note":"軸足で支え、技に入る。"}],"e":[["受が抵抗して練習にならない","「今は協力して動こう」"],["力を入れて組む","「腕の力を抜いて」"],["毎回タイミングが変わる","「同じ歩数で入ろう」"]]},{"k":"J106","ch":"F","t":"乱取り","term":"らんどり","lv":"中級","tag":"Randori","fig":"J011","w":[{"pct":50,"note":"両足に均等。自然体で組む。"},{"pct":60,"note":"進む方向の足へ移す。"},{"pct":50,"note":"すぐに両足へ戻し、姿勢を整える。"}],"e":[["腕を突っ張って守るだけ","「腕をゆるめて動こう」"],["無理に投げを耐える","「投げられたら受身」"],["頭を下げて腰を引く","「胸を起こして」"]]},{"k":"J107","ch":"F","t":"連絡技","term":"れんらくわざ","lv":"中級","tag":"Renraku-waza","fig":"J024","w":[{"pct":80,"note":"左足で支え、右足で刈る。"},{"pct":60,"note":"回りながら左足寄りで支える。"},{"pct":55,"note":"両膝を使い、両足で支える。"}],"e":[["最初の技が形だけになる","「一つ目も本気で崩して」"],["技と技の間で止まる","「反応と同時に次へ」"],["引き手がゆるむ","「つなぎの間も引いて」"]]},{"k":"J108","ch":"F","t":"返し技の原理","term":"かえしわざ","lv":"中級","tag":"Kaeshi-waza","fig":"J058","w":[{"pct":50,"note":"両足に均等。"},{"pct":70,"note":"膝を曲げ、受け止める足へ移す。"},{"pct":80,"note":"軸足で支え、返す方向へ動く。"}],"e":[["返しだけを待って動かない","「自分からも攻めよう」"],["体を反らせて耐える","「腰を落として外して」"],["反応が遅れて力で返す","「入る瞬間を感じて」"]]},{"k":"J109","ch":"F","t":"立技から寝技へ","term":"たちわざからねわざへ","lv":"中級","tag":"Tachi-waza kara ne-waza","fig":"J081","w":[{"pct":60,"note":"投げ終わり。前の足で支える。"},{"pct":50,"note":"膝と足で支えながら下りる。"},{"pct":70,"note":"胸で相手を抑える割合。"}],"e":[["投げた後に手を離す","「引き手を持ったまま」"],["立ったまま様子を見る","「すぐにわきへ」"],["膝を相手の上に落とす","「膝は畳へ静かに」"]]},{"k":"J110","ch":"F","t":"抑込からの逃れ方","term":"おさえこみからののがれかた","lv":"初級","tag":"Osaekomi kara nogareru","fig":"J020","w":[{"pct":60,"note":"肩と背中で支える割合。"},{"pct":60,"note":"両足で強く踏み、腰を上げる。"},{"pct":50,"note":"横向きになり、肩と足で支える。"}],"e":[["腕だけで押し上げる","「橋と海老で動いて」"],["一度で終わってしまう","「橋、海老、もう一度」"],["首だけで橋をする","「足で踏んで、肩で支えて」"]]},{"k":"J111","ch":"F","t":"組み手争い","term":"くみてあらそい","lv":"中級","tag":"Kumite arasoi","fig":"J007","w":[{"pct":50,"note":"両足に均等。"},{"pct":60,"note":"前に出す足へ軽く移す。"},{"pct":50,"note":"組めたら均等に戻す。"}],"e":[["手だけを伸ばして取る","「足も一緒に出て」"],["切ることばかり続ける","「組んだら技へ」"],["指に力を入れすぎる","「小指側で軽く握って」"]]},{"k":"J112","ch":"F","t":"柔道の準備運動","term":"じゅんびうんどう","lv":"初級","tag":"Junbi-undo","fig":"J017","w":[{"pct":50,"note":"両足に均等。まっすぐ立つ。"},{"pct":70,"note":"動く側の足へゆっくり移す。"},{"pct":50,"note":"両足に戻し、姿勢を整える。"}],"e":[["最初から激しく動く","「少しずつ大きく」"],["首を勢いよく回す","「首はゆっくり、小さく」"],["受身の準備を省く","「低い受身から始めよう」"]]},{"k":"J113","ch":"F","t":"首と肩を守る指導","term":"くびとかた","lv":"初級","tag":"Boyun ve omuz güvenliği","fig":"J014","w":[{"pct":50,"note":"両足に均等。低くしゃがむ。"},{"pct":70,"note":"かかと側へ移し、お尻を下ろす。"},{"pct":80,"note":"背中の広い面で受ける。頭はつけない。"}],"e":[["あごが上がり、頭が後ろへ行く","「帯の結び目を見て」"],["手をついて支えようとする","「手はつかずに畳を打って」"],["頭から前へ突っ込む","「頭はつけず、肩を丸めて」"]]},{"k":"J114","ch":"F","t":"大人の初心者の最初の稽古","term":"さいしょのけいこ","lv":"初級","tag":"Yetişkinler için ilk ders","fig":"J006","w":[{"pct":50,"note":"両足に均等。自然体で立つ。"},{"pct":60,"note":"進む方向の足へ軽く移す。"},{"pct":50,"note":"両足に戻し、姿勢を保つ。"}],"e":[["一度に多くの技を教える","「今日は三つだけ」"],["他の人と比べて無理をする","「自分の速さで大丈夫」"],["息を止めて動く","「息を吐いて動こう」"]]},{"k":"J115","ch":"F","t":"少年柔道の稽古の組み立て","term":"しょうねんじゅうどう","lv":"初級","tag":"Çocuklarla judo dersi","fig":"J015","w":[{"pct":50,"note":"両足に均等。まっすぐ立つ。"},{"pct":65,"note":"低くなり、かかと側へ移す。"},{"pct":50,"note":"立ち上がり、両足に戻す。"}],"e":[["説明が長く、待つ時間が多い","「見て、すぐやってみよう」"],["体格差の大きい組み合わせ","「同じくらいの相手と」"],["勝ち負けだけをほめる","「受身がきれいだったね」"]]},{"k":"J116","ch":"F","t":"畳と道場の安全確認","term":"たたみとどうじょう","lv":"初級","tag":"Tatami ve salon güvenliği","fig":"J009","w":[{"pct":50,"note":"両足に均等。ゆっくり立つ。"},{"pct":60,"note":"前の足で畳のずれを確かめる。"},{"pct":50,"note":"両足に戻し、周囲を見る。"}],"e":[["稽古中に畳がずれたまま","「止まって、直そう」"],["全員が同時に投げる","「半分ずつ交代で」"],["壁の近くで投げる","「中央に向かって投げて」"]]},{"k":"J117","ch":"F","t":"道場の衛生と礼儀","term":"えいせいとれいぎ","lv":"初級","tag":"Dojo hijyeni ve görgü","fig":"J002","w":[{"pct":80,"note":"正座で、すねとかかとに乗せる。"},{"pct":60,"note":"手をつき、少し前へ移す。"},{"pct":80,"note":"上体を起こし、かかと側へ戻す。"}],"e":[["爪が長い、飾りをつけている","「稽古の前に確認しよう」"],["素足のまま外へ出る","「畳の外では履物を」"],["皮膚の異常を隠す","「早めに先生に伝えて」"]]},{"k":"J118","ch":"F","t":"段級位のしくみ","term":"きゅう・だん","lv":"初級","tag":"Kyu · Dan","fig":"J001","w":[{"pct":50,"note":"両足に均等。直立の姿勢。"},{"pct":55,"note":"礼で、わずかにつま先側へ移る。"},{"pct":50,"note":"元の直立に戻す。"}],"e":[["帯の色だけで実力を決める","「色より、毎日の稽古を」"],["他の道場も同じ色だと思う","「所属の決まりを確認しよう」"],["審査の直前だけ練習する","「基本を毎回続けよう」"]]},{"k":"J119","ch":"F","t":"試合規則の要点","term":"しあい","lv":"中級","tag":"Shiai kuralları","fig":"J044","w":[{"pct":50,"note":"両足に均等。自然体で組む。"},{"pct":85,"note":"軸足で支え、技をかける。"},{"pct":70,"note":"投げ終わりを軸足側で安定させる。"}],"e":[["古い規則のまま練習する","「今年の規則を見よう」"],["「待て」の前に力を抜く","「合図まで続けて」"],["場外の近くで無理に投げる","「中央で組み立てよう」"]]},{"k":"J120","ch":"F","t":"投の形の構成","term":"なげのかた","lv":"中級","tag":"Nage-no-kata","fig":"J027","w":[{"pct":50,"note":"両足に均等。自然体で組む。"},{"pct":60,"note":"継ぎ足で下がり、後ろの足で支える。"},{"pct":70,"note":"浮落では、左膝をついて支える。"}],"e":[["順番だけを覚える","「なぜ崩れるかを考えて」"],["受が自分から跳ぶ","「崩されてから受身」"],["取と受の歩調が合わない","「同じ歩幅で、すり足で」"]]},{"k":"J121","ch":"F","t":"固の形の構成","term":"かためのかた","lv":"中級","tag":"Katame-no-kata","fig":"J081","w":[{"pct":50,"note":"踞姿で、足と膝に半分ずつ。"},{"pct":60,"note":"相手に近づき、前の足へ移す。"},{"pct":75,"note":"袈裟固で、相手の胸にかける割合。"}],"e":[["踞姿がぐらつく","「膝とつま先でしっかり支えて」"],["受が逃げる動きをしない","「本当に逃げてみて」"],["絞技と関節技を急ぐ","「ゆっくり、合図で離す」"]]},{"k":"J122","ch":"F","t":"一週間の稽古計画","term":"けいこけいかく","lv":"初級","tag":"Haftalık antrenman planı","fig":"J049","w":[{"pct":50,"note":"両足に均等。組んだ姿勢。"},{"pct":70,"note":"踏み込み、軸足へ移す。"},{"pct":90,"note":"内股では、左の軸足で支える。"}],"e":[["毎日同じ強さで続ける","「強い日と軽い日を分けよう」"],["疲れても予定を変えない","「体調に合わせて減らそう」"],["課題が多すぎる","「今週の課題は一つ」"]]}],"weeks":[["礼法・姿勢・組み方と、最初の受身",1,15],["前受身・前回り受身と手技",16,30],["腰技と、足技の始まり",31,45],["足技と返し技",46,60],["捨身技の原理と代表的な技",61,75],["巻込技と抑込技",76,90],["絞技・関節技の安全な学び方と、稽古の形",91,105],["乱取り・指導・形・一週間の計画",106,122]],"bon":[{"n":1,"t":"受身アトラス","p":14,"d":"4つの受身を、教える順番で。寝た姿勢から、立った姿勢まで。"},{"n":2,"t":"崩しの羅針盤","p":12,"d":"八方の崩しを、それぞれの方向の技と一緒に。"},{"n":3,"t":"五教の技マップ","p":15,"d":"五教の技40本を5つの組に分け、シート番号つきで。"},{"n":4,"t":"準備運動と整理運動","p":13,"d":"稽古の始めに6つ、終わりに4つ。そのまま使える流れです。"},{"n":5,"t":"観察・記録シート","p":12,"d":"投技・固技・乱取りで、見る点と書く点。印刷して使えます。"},{"n":6,"t":"8週間プラン・用語集・索引","p":14,"d":"122枚を順番どおりに。100語の用語集と索引つき。"}]};
+(function(){
+var S=DATA.sheets, CH={}, IDX={}; DATA.ch.forEach(function(c){CH[c.id]=c}); S.forEach(function(s,i){IDX[s.k]=i});
+var LVN=['初級','中級','上級'],LV={};LVN.forEach(function(l,i){LV[l]={c:'var(--b'+(i+1)+')'}});
+var P=new URLSearchParams(location.search), DEMO=P.has('demo');
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function load(k,d){if(DEMO)return d;try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){if(DEMO)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var studied=load('jkm-jp-studied',[]), rev=load('jkm-jp-rev',{});
+if(DEMO){studied=S.slice(0,+P.get('demo')||24).map(function(s){return s.k})}
+var fav={};load('jkm-jp-fav',[]).forEach(function(k){fav[k]=1});
+var st={}; studied.forEach(function(k){st[k]=1});
+function setStudied(k,on){if(on)st[k]=1;else delete st[k];studied=Object.keys(st);save('jkm-jp-studied',studied);renderAll()}
+var today=Math.floor(Date.now()/864e5);
+function kn(n){return 'J'+('00'+n).slice(-3)}
+function norm(t){return t.toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-’']/g,' ')}
+function thumb(s){return 'img/t/'+s.fig+'.webp'}
+
+/* HOME */
+function nextSheet(){for(var i=0;i<S.length;i++)if(!st[S[i].k])return S[i];return S[0]}
+function renderHome(){
+ var n=studied.length,p=Math.round(n/122*100),nx=nextSheet();
+ document.getElementById('h-prog').innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b style="font-size:17px;color:var(--sumi);font-weight:900">122枚中 '+n+'枚 学習済み</b><b style="color:var(--soft);font-size:14px">'+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div>'+
+ '<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="muted" style="font-weight:700;margin-bottom:8px">続きから</div><a class="cont" href="#s/'+nx.k+'"><img src="'+thumb(nx)+'" alt=""><div><span class="k" style="color:'+CH[nx.ch].col+'">'+nx.k.slice(1)+' · '+nx.ch+'章</span><b>'+esc(nx.t)+'</b><span class="muted">'+esc(nx.term)+'</span></div></a></div>';
+ var h='<a class="main" href="pdf/judo-map-all.pdf" download><span class="lt">全</span><span class="tx"><b>柔道からだマップ™ 全122枚</b><small>本編すべて（1冊のPDF）</small></span><span class="go">PDF</span></a>';
+ DATA.ch.forEach(function(c){var n=S.filter(function(s){return s.ch==c.id}).length;
+  h+='<a href="pdf/ch-'+c.id+'.pdf" download><span class="lt" style="background:'+c.col+'">'+c.id+'</span><span class="tx"><b>'+c.id+'章 · '+esc(c.name)+'</b><small>'+n+'枚</small></span><span class="go">PDF</span></a>'});
+ document.getElementById('h-pdf').innerHTML=h;
+}
+
+/* SHEETS */
+var fCh='all',fLv='all',fQ='';
+function renderSheets(){
+ var lv='<button class="chip'+(fLv=='all'?' on':'')+'" data-lv="all">すべてのレベル</button>';
+ LVN.forEach(function(l){lv+='<button class="chip'+(fLv==l?' on':'')+'" data-lv="'+l+'"><span class="belt" style="background:'+LV[l].c+'"></span>'+l+'</button>'});
+ lv+='<button class="chip'+(fLv=='fav'?' on':'')+'" data-lv="fav">★ お気に入り</button>';
+ document.getElementById('lvchips').innerHTML=lv;
+ var ch='<button class="chip'+(fCh=='all'?' on':'')+'" data-ch="all">すべての章</button>';
+ DATA.ch.forEach(function(c){ch+='<button class="chip'+(fCh==c.id?' on':'')+'" data-ch="'+c.id+'">'+c.id+' · '+esc(c.name)+'</button>'});
+ document.getElementById('chchips').innerHTML=ch;
+ var cl='';
+ if(fCh=='all'&&fLv=='all'&&!fQ){cl='<div class="sec" style="margin-top:18px">6つの章</div><div class="chl">';
+  DATA.ch.forEach(function(c){var ss=S.filter(function(s){return s.ch==c.id}),d=ss.filter(function(s){return st[s.k]}).length,p=Math.round(d/ss.length*100);
+   cl+='<button data-ch="'+c.id+'"><span class="lt" style="background:'+c.col+'">'+c.id+'</span><span class="tx"><b>'+esc(c.name)+'</b><small>'+ss[0].k.slice(1)+'–'+ss[ss.length-1].k.slice(1)+' · '+ss.length+'枚 · 学習済み '+d+'枚</small><span class="bar" style="display:block;height:6px"><i style="width:'+p+'%;background:'+c.col+'"></i></span><span class="lvd">'+ss.map(function(s){return '<i style="background:'+LV[s.lv].c+'" title="'+s.lv+'"></i>'}).join('')+'</span></span></button>'});
+  cl+='</div>'}
+ document.getElementById('chlist').innerHTML=cl;
+ var q=norm(fQ),list=S.filter(function(s){return(fCh=='all'||s.ch==fCh)&&(fLv=='all'||(fLv=='fav'?fav[s.k]:s.lv==fLv))&&(!q||norm(s.k+' '+s.t+' '+s.term+' '+s.tag).indexOf(q)>=0)});
+ document.getElementById('cnt').textContent=(fCh=='all'?'すべての章':fCh+'章 · '+CH[fCh].name)+' · '+list.length+'枚';
+ document.getElementById('grid').innerHTML=list.map(function(s){
+  return '<a class="sc" href="#s/'+s.k+'"><img src="'+thumb(s)+'" alt="" loading="lazy">'+(st[s.k]?'<span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>':'')+
+  '<span class="lvtag"><span class="belt" style="background:'+LV[s.lv].c+'"></span>'+s.lv+'</span>'+(fav[s.k]?'<span class="star"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 3 1.1-6.2L3 9.7l6.2-.9z"/></svg></span>':'')+'<span class="ov"><span class="k">'+s.k.slice(1)+'</span><b>'+esc(s.t)+'</b><small>'+esc(s.term)+'</small></span><span class="cb" style="background:'+CH[s.ch].col+'"></span></a>'}).join('')||'<p class="muted">該当するシートがありません。</p>';
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-lv]');if(b){fLv=b.getAttribute('data-lv');renderSheets();return}
+ b=e.target.closest('[data-ch]');if(b){fCh=b.getAttribute('data-ch');renderSheets();var g=document.getElementById('cnt');if(b.closest('.chl'))g.scrollIntoView({behavior:'smooth'});return}
+ b=e.target.closest('.wkc');if(b&&!e.target.closest('a')){b.classList.toggle('open')}
+});
+document.getElementById('q').addEventListener('input',function(e){fQ=e.target.value.trim();renderSheets()});
+
+/* VIEWER */
+var cur=null,back='#sheets';
+function openSheet(k){var s=S[IDX[k]];if(!s)return;cur=s;
+ document.getElementById('vk').textContent='シート '+s.k.slice(1)+' · '+s.ch+'章 · '+s.lv;
+ document.getElementById('vt').textContent=s.t;
+ var im=document.getElementById('vi');im.src='img/s/'+s.k+'.webp';im.alt=s.t;
+ document.getElementById('vs').scrollTop=0;
+ var m=document.getElementById('vm');m.textContent=st[s.k]?'学習済み':'学習済みにする';m.classList.toggle('done',!!st[s.k]);document.getElementById('vf').classList.toggle('on',!!fav[s.k]);
+ document.getElementById('vw').classList.add('on');document.body.style.overflow='hidden'}
+function closeSheet(){document.getElementById('vw').classList.remove('on');document.getElementById('vw').classList.remove('zoom');document.body.style.overflow='';cur=null}
+document.getElementById('vx').onclick=function(){history.length>1&&location.hash.indexOf('#s/')==0?history.back():(location.hash=back)};
+document.getElementById('vz').onclick=function(){var v=document.getElementById('vw');v.classList.toggle('zoom');this.textContent=v.classList.contains('zoom')?'縮小':'拡大'};
+document.getElementById('vm').onclick=function(){if(cur){setStudied(cur.k,!st[cur.k]);openSheet(cur.k)}};
+document.getElementById('vf').onclick=function(){if(cur){if(fav[cur.k])delete fav[cur.k];else fav[cur.k]=1;save('jkm-jp-fav',Object.keys(fav));this.classList.toggle('on',!!fav[cur.k]);renderSheets()}};
+document.getElementById('vp').onclick=function(){if(cur){var i=IDX[cur.k];if(i>0)location.replace('#s/'+S[i-1].k)}};
+document.getElementById('vn').onclick=function(){if(cur){var i=IDX[cur.k];if(i<S.length-1)location.replace('#s/'+S[i+1].k)}};
+
+/* ROUTE */
+function wkStat(w){var a=w[1],b=w[2],d=0;for(var n=a;n<=b;n++)if(st[kn(n)])d++;return{d:d,t:b-a+1}}
+function split5(a,b){var n=b-a+1,base=Math.floor(n/5),ex=n%5,o=[],s=a;for(var d=0;d<5;d++){var c=base+(d<ex?1:0);o.push([s,s+c-1]);s+=c}return o}
+function wkCard(w,i,isCur){var x=wkStat(w),p=Math.round(x.d/x.t*100),done=x.d==x.t,col=done?'#3E7D3A':(isCur?'#B8472B':'#12305A');
+ var badge=done?'<span class="badge" style="background:var(--greenl);color:var(--green)">完了</span>':(isCur?'<span class="badge" style="background:var(--hi);color:var(--sumi)">今週</span>':'');
+ var days=split5(w[1],w[2]).map(function(r,j){var l='';for(var n=r[0];n<=r[1];n++){var k=kn(n),s=S[IDX[k]];l+='<a href="#s/'+k+'" class="'+(st[k]?'ok':'')+'">'+k.slice(1)+' '+esc(s.t)+'</a>'}return '<div class="day"><span class="d">'+(j+1)+'日目</span><span class="c">'+l+'</span></div>'}).join('')+
+ '<div class="day"><span class="d">6日目</span><span class="c">復習：今週の'+x.t+'枚の「よくある間違いと直し方」を読み返し、<a href="#review" style="background:none;border:0;padding:0;color:var(--red);font-weight:700">復習</a>で問題を解きます。</span></div><div class="day"><span class="d">7日目</span><span class="c">休み：体を休めます。</span></div>';
+ return '<div class="card wkc'+(isCur?' cur':'')+'"><div class="wk"><span class="no" style="background:'+col+'"><small>第</small><b>'+i+'</b><small>週</small></span><span class="tx">'+badge+'<b>'+esc(w[0])+'</b><small>'+kn(w[1]).slice(1)+'–'+kn(w[2]).slice(1)+' · '+x.t+'枚中 '+x.d+'枚 学習済み</small></span></div><div class="bar"><i style="width:'+p+'%"></i></div><div class="days">'+days+'</div></div>'}
+function renderRoute(){var n=studied.length,p=Math.round(n/122*100),ci=0;
+ for(var i=0;i<8;i++){var x=wkStat(DATA.weeks[i]);if(x.d<x.t){ci=i;break}if(i==7)ci=7}
+ document.getElementById('r-sum').innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><b style="font-size:19px;color:var(--sumi);font-weight:900">122枚中 '+n+'枚</b><b style="color:var(--soft)">'+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div><p class="muted" style="margin-top:12px">シートで「学習済みにする」を押すと、ルートの進み具合に数えられます。ルートは学ぶ順番の目安で、稽古のメニューではありません。</p>';
+ document.getElementById('r-cur').innerHTML=wkCard(DATA.weeks[ci],ci+1,true).replace('card wkc cur','card wkc cur open');
+ document.getElementById('r-all').innerHTML=DATA.weeks.map(function(w,i){return wkCard(w,i+1,false)}).join('');
+}
+
+/* REVIEW */
+var vF='all',showRev=P.has('reveal');
+function questions(){var src=S.filter(function(s){return st[s.k]}),fb=false;if(!src.length){src=S.filter(function(s){return s.ch=='A'});fb=true}
+ var qs=[];src.forEach(function(s){
+  var w=s.w[s.w.length-1];qs.push({id:s.k+'w',s:s,q:'「'+s.t+'」の終わりでは、体重をどのくらい乗せますか？',a:'<small>答え</small>'+w.pct+'% · '+esc(w.note)});
+  s.e.forEach(function(e,j){qs.push({id:s.k+'e'+j,s:s,q:'この間違いに、どう声をかけますか？',ctx:e[0],a:'<small>声かけ</small>'+esc(e[1])})})});
+ return{qs:qs,fb:fb}}
+var qi=+(P.get('qi')||0);
+function renderReview(){var R=questions(),qs=R.qs;
+ var due=qs.filter(function(q){return rev[q.id]&&rev[q.id].due<=today}),nw=qs.filter(function(q){return!rev[q.id]}),known=qs.filter(function(q){return rev[q.id]&&rev[q.id].due>today});
+ document.getElementById('v-stats').innerHTML='<div><b>'+due.length+'</b><small>今日の復習</small></div><div><b>'+known.length+'</b><small>覚えた</small></div><div><b>'+nw.length+'</b><small>新しい問題</small></div>';
+ var chs={};qs.forEach(function(q){chs[q.s.ch]=1});
+ var c='<button class="chip'+(vF=='all'?' on':'')+'" data-vf="all">すべて</button><button class="chip'+(vF=='due'?' on':'')+'" data-vf="due">今日の復習（'+due.length+'）</button>';
+ DATA.ch.forEach(function(x){if(chs[x.id])c+='<button class="chip'+(vF==x.id?' on':'')+'" data-vf="'+x.id+'">'+x.id+' · '+esc(x.name)+'</button>'});
+ document.getElementById('v-chips').innerHTML=c;
+ var pool=(vF=='due'?due:qs.filter(function(q){return vF=='all'||q.s.ch==vF})).filter(function(q){return!rev[q.id]||rev[q.id].due<=today});
+ pool.sort(function(a,b){var x=rev[a.id]?0:1,y=rev[b.id]?0:1;return x-y});
+ document.getElementById('v-cnt').textContent=(R.fb?'まだ学習済みのシートがないので、A章から出題します · ':'')+'残り '+pool.length+'問';
+ var box=document.getElementById('v-q');
+ if(!pool.length){box.className='card qc';box.innerHTML='<div class="q">今日の問題はすべて終わりました。</div><p class="hint">シートを学習済みにすると、新しい問題が増えます。</p>';return}
+ var q=pool[qi%pool.length],c2=CH[q.s.ch];
+ box.className='card qc'+(showRev?' rev':'');
+ box.innerHTML='<div class="qh"><span class="tag" style="background:'+c2.col+'">'+q.s.k.slice(1)+' · '+esc(q.s.t)+'</span><a class="open" href="#s/'+q.s.k+'">シートを開く</a></div><div class="q">'+esc(q.q)+'</div>'+
+ (q.ctx?'<div class="ctx"><small>よくある間違い</small>'+esc(q.ctx)+'</div>':'<div class="ctx"><small>シート</small>'+esc(q.s.t)+' · '+esc(q.s.term)+'</div>')+
+ '<div class="ans">'+q.a+'</div><div class="btns"><button class="b-show" id="v-show">答えを見る</button><button class="b-ok" data-ans="ok">わかった</button><button class="b-ag" data-ans="ag">もう一度</button></div><p class="hint">「もう一度」は明日、「わかった」は数日後にまた出てきます。</p>';
+ document.getElementById('v-show').onclick=function(){box.classList.add('rev')};
+ box.querySelectorAll('[data-ans]').forEach(function(b){b.onclick=function(){var r=rev[q.id]||{n:0};
+  if(b.getAttribute('data-ans')=='ok'){r.n++;r.due=today+Math.min(30,3*r.n)}else{r.n=0;r.due=today+1}
+  rev[q.id]=r;save('jkm-jp-rev',rev);showRev=false;renderReview()}});
+}
+document.getElementById('v-chips').addEventListener('click',function(e){var b=e.target.closest('[data-vf]');if(b){vF=b.getAttribute('data-vf');qi=0;showRev=false;renderReview()}});
+
+/* BONUS */
+function renderBonus(){document.getElementById('b-list').innerHTML=DATA.bon.map(function(b){
+ return '<div class="card bo"><img src="img/b/bono-'+b.n+'.webp" alt="" loading="lazy"><div class="tx"><small>特典'+b.n+' · '+b.p+'ページ</small><b>'+esc(b.t)+'</b><p>'+esc(b.d)+'</p><a class="btn" href="pdf/bonus-'+b.n+'.pdf" target="_blank" rel="noopener">PDFを開く</a></div></div>'}).join('')}
+
+document.getElementById('reset').onclick=function(){if(confirm('学習済み・お気に入り・復習の記録をすべて消します。よろしいですか？')){st={};studied=[];rev={};fav={};try{localStorage.removeItem('jkm-jp-studied');localStorage.removeItem('jkm-jp-rev');localStorage.removeItem('jkm-jp-fav')}catch(e){}renderAll()}};
+
+function renderAll(){renderHome();renderSheets();renderRoute();renderReview()}
+function route(){var h=location.hash.slice(1)||'home';
+ if(h.indexOf('s/')==0){openSheet(h.slice(2));return}
+ closeSheet();
+ if(!document.getElementById('p-'+h))h='home';back='#'+h;
+ document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id=='p-'+h)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-p')==h)});
+ if(h=='review')renderReview();
+ window.scrollTo(0,0)}
+renderAll();renderBonus();
+if(location.hash.indexOf('#s/')==0){var k=location.hash.slice(3);document.querySelectorAll('.page')[0].classList.add('on');document.querySelector('#tabs a').classList.add('on')}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
