@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B1F3F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="柔術マップ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="icon" href="img/icon-192.png">
+<title>柔術からだマップ™ · 学習ページ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sumi:#0B1F3F;--txt:#0B1F3F;--soft:#47617A;--cream:#ECF1F6;--paper:#FFFFFF;--line:#D3DCE6;--red:#1452A8;--redl:#E3ECF8;--hi:#FDB92E;--green:#157A4E;--greenl:#E3F2EA;--blue:#1452A8;
+--nav:68px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream)}
+body{font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;color:var(--txt);line-height:1.7;word-break:normal;line-break:strict;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom));overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img{max-width:100%;display:block}
+.strip{background:var(--sumi);color:#DCE6EF;font-size:11px;font-weight:700;letter-spacing:.04em;text-align:center;padding:7px 16px;line-height:1.5}
+.hd{background:var(--sumi);color:var(--paper);padding:18px 20px 46px;border-radius:0 0 26px 26px}
+.hd h1{font-size:28px;font-weight:900;line-height:1.3;letter-spacing:.01em}
+.hd p{margin-top:8px;font-size:14.5px;color:#DCE6EF;line-height:1.7}
+.hd .kick{display:inline-block;background:var(--hi);color:var(--sumi);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.06em}
+.wrap{padding:0 16px;max-width:720px;margin:0 auto}
+.lift{margin-top:-30px;position:relative}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 8px 22px rgba(11,31,63,.07)}
+.sec{font-size:20px;font-weight:900;color:var(--sumi);margin:26px 0 12px}
+.bar{height:9px;background:#D9E2EC;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--green),#37A673)}
+.muted{color:var(--soft);font-size:13.5px}
+.page{display:none}.page.on{display:block}
+/* nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--sumi);display:grid;grid-template-columns:repeat(6,1fr);height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-radius:18px 18px 0 0}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#B9C7D6;text-decoration:none;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+nav.tabs a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--hi)}
+/* home */
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big a{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 14px;text-decoration:none;min-height:112px;box-shadow:0 4px 14px rgba(11,31,63,.05)}
+.big a b{font-size:16.5px;font-weight:900;color:var(--sumi);line-height:1.35}
+.big a span{font-size:12.5px;color:var(--soft);line-height:1.55}
+.big a .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.big a .ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cont{display:flex;gap:14px;align-items:center;text-decoration:none}
+.cont img{width:108px;height:72px;object-fit:contain;border-radius:10px;flex:none;background:var(--cream)}
+.cont .k{font-size:12px;font-weight:900;letter-spacing:.06em}
+.cont b{display:block;font-size:16.5px;color:var(--sumi);line-height:1.4}
+.dl{display:flex;flex-direction:column;gap:10px}
+.dl a{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none}
+.dl a .lt{width:38px;height:38px;border-radius:10px;color:#fff;font-weight:900;display:grid;place-items:center;flex:none;font-size:17px}
+.dl a .tx{flex:1;min-width:0}.dl a .tx b{display:block;font-size:14.5px;color:var(--sumi);line-height:1.45}.dl a .tx small{color:var(--soft);font-size:12px}
+.dl a .go{font-size:12px;font-weight:900;color:var(--red);flex:none;border:1.5px solid var(--red);border-radius:20px;padding:3px 10px}
+.dl a.main{background:var(--red);border-color:var(--red)}.dl a.main .tx b,.dl a.main .tx small{color:#fff}.dl a.main .go{color:#fff;border-color:#fff}.dl a.main .lt{background:rgba(255,255,255,.18)}
+/* sheets */
+.search{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 16px;height:54px;box-shadow:0 8px 22px rgba(11,31,63,.07)}
+.search svg{width:20px;height:20px;stroke:var(--soft);fill:none;stroke-width:2;flex:none}
+.search input{border:0;background:none;font:inherit;font-size:15px;flex:1;min-width:0;outline:none;color:var(--txt)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none;margin:12px -16px 0;padding-left:16px;padding-right:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:30px;padding:8px 15px;font-size:13.5px;font-weight:700;color:var(--sumi);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.chip.on{background:var(--sumi);border-color:var(--sumi);color:#fff}
+.belt{display:inline-block;width:22px;height:8px;border-radius:2px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.chl{display:flex;flex-direction:column;gap:10px}
+.chl button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%}
+.chl .lt{width:44px;height:44px;border-radius:12px;color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center;flex:none}
+.chl .tx{flex:1;min-width:0}.chl .tx b{display:block;font-size:15px;color:var(--sumi);line-height:1.4}
+.chl .tx small{display:block;color:var(--soft);font-size:12px;margin:2px 0 6px}
+.lvd{display:flex;gap:3px;margin-top:7px;flex-wrap:wrap}.lvd i{width:9px;height:9px;border-radius:2px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.sc{position:relative;border-radius:16px;overflow:hidden;background:#0B1F3F;text-decoration:none;text-align:left;display:block;width:100%;box-shadow:0 4px 14px rgba(11,31,63,.08)}
+.sc img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#F1F3F7}
+.sc .ov{display:block;padding:10px 12px 15px;color:#fff}
+.sc .ov .k{font-size:11.5px;font-weight:900;color:var(--hi);letter-spacing:.06em}
+.sc .ov b{display:block;font-size:15px;line-height:1.35;font-weight:900}
+.sc .ov small{display:block;font-size:11.5px;color:#DCE6EF;line-height:1.4;margin-top:2px}
+.sc .cb{position:absolute;left:0;right:0;bottom:0;height:5px}
+.sc .lvtag{position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:700;background:rgba(255,253,249,.92);color:var(--sumi);border-radius:20px;padding:2px 8px 2px 6px;display:flex;align-items:center;gap:5px}
+.sc .lvtag .belt{width:14px;height:6px}
+.sc .ok{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.sc .ok svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3}
+.cnt{font-size:12.5px;font-weight:700;color:var(--soft);letter-spacing:.04em;margin:16px 0 8px}
+/* viewer */
+.vw{position:fixed;inset:0;z-index:50;background:var(--cream);display:none;flex-direction:column}
+.vw.on{display:flex}
+.vw .top{background:var(--sumi);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
+.vw .top .x{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.vw .top .x svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4}
+.vw .top .tt{flex:1;min-width:0}.vw .top .tt small{display:block;font-size:11px;color:var(--hi);font-weight:900;letter-spacing:.06em}.vw .top .tt b{display:block;font-size:14.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vw .sc2{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.vw .sc2 img{width:min(100%,820px);max-width:none;margin:0 auto}
+.vw.zoom .sc2 img{width:200%;max-width:1640px}
+.fv{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);flex:none;display:grid;place-items:center}.fv svg,.sc .hrt svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}.fv.on svg{fill:#FDB92E;stroke:#FDB92E}.sc .hrt{position:absolute;left:10px;bottom:calc(100% - 10px);display:none}
+.star{position:absolute;right:10px;top:38px;width:26px;height:26px;border-radius:50%;background:#0B1F3F;display:grid;place-items:center}.star svg{width:15px;height:15px;fill:#FDB92E}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.big{grid-template-columns:repeat(4,1fr)}}
+.vw .act{display:flex;gap:8px;padding:10px 12px;background:var(--paper);border-top:1px solid var(--line);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.vw .act button,.vw .act a{flex:1;border-radius:12px;padding:11px 6px;font-weight:900;font-size:13px;text-align:center;border:1.5px solid var(--line);background:#fff;text-decoration:none;color:var(--sumi)}
+.vw .act .mk{flex:2;background:var(--green);border-color:var(--green);color:#fff}
+.vw .act .mk.done{background:var(--greenl);color:var(--green);border-color:var(--green)}
+/* route */
+.wk{display:flex;gap:12px;align-items:flex-start}
+.wk .no{width:52px;height:52px;border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1.1}
+.wk .no small{font-size:10px;font-weight:700;letter-spacing:.06em}.wk .no b{font-size:21px;font-weight:900}
+.wk .tx{flex:1;min-width:0}.wk .tx b{display:block;font-size:15.5px;color:var(--sumi);line-height:1.4;font-weight:900}
+.wk .tx small{display:block;color:var(--soft);font-size:11.5px;font-weight:700;letter-spacing:.03em;margin-top:2px}
+.badge{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.06em;border-radius:20px;padding:2px 10px;margin-bottom:5px}
+.wkc{margin-bottom:12px;cursor:pointer}
+.wkc.cur{border:2px solid var(--hi)}
+.wkc .bar{margin-top:12px}
+.days{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.wkc.open .days{display:block}
+.day{display:flex;gap:10px;padding:7px 0;font-size:13.5px;align-items:flex-start}
+.day .d{flex:none;width:46px;font-weight:900;color:var(--sumi);font-size:12.5px;padding-top:2px}
+.day .c{flex:1;min-width:0}
+.day .c a{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border-radius:8px;background:var(--cream);text-decoration:none;font-size:12.5px;border:1px solid var(--line)}
+.day .c a.ok{background:var(--greenl);border-color:var(--green);color:var(--green);font-weight:700}
+/* review */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats b{display:block;font-size:24px;font-weight:900;color:var(--sumi);line-height:1.2}
+.stats small{font-size:12px;color:var(--soft)}
+.stats>div+div{border-left:1px solid var(--line)}
+.qc{margin-top:8px}
+.qc .qh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.qc .tag{font-size:11.5px;font-weight:900;color:#fff;border-radius:20px;padding:4px 12px;letter-spacing:.04em}
+.qc .open{font-size:12px;font-weight:900;color:var(--red);letter-spacing:.04em}
+.qc .q{font-size:19px;font-weight:900;color:var(--sumi);line-height:1.5}
+.qc .ctx{margin-top:10px;background:var(--redl);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--txt)}
+.qc .ctx small{display:block;font-size:11px;font-weight:900;color:var(--red);letter-spacing:.06em}
+.qc .ans{display:none;margin-top:12px;background:#E9F4EE;border-radius:12px;padding:12px 14px;font-size:14.5px}
+.qc .ans small{display:block;font-size:11px;font-weight:900;color:var(--green);letter-spacing:.08em;margin-top:6px}
+.qc .ans small:first-child{margin-top:0}
+.qc.rev .ans{display:block}
+.qc .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.qc .btns button{border-radius:12px;padding:12px 6px;font-weight:900;font-size:14px;border:2px solid}
+.qc .b-ok{border-color:var(--green)!important;color:var(--green)}
+.qc .b-ag{border-color:var(--red)!important;color:var(--red)}
+.qc .b-show{grid-column:1/-1;background:var(--sumi);border-color:var(--sumi)!important;color:#fff}
+.qc .btns .b-ok,.qc .btns .b-ag{display:none}
+.qc.rev .btns .b-ok,.qc.rev .btns .b-ag{display:block}
+.qc.rev .btns .b-show{display:none}
+.qc .hint{margin-top:10px;font-size:12px;color:var(--soft)}
+/* bonus */
+.bl{display:flex;flex-direction:column;gap:14px}
+.bo{display:flex;gap:14px;align-items:flex-start}
+.bo img{width:96px;flex:none;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.bo .tx{flex:1;min-width:0}.bo .tx small{font-size:11.5px;font-weight:900;color:var(--red);letter-spacing:.05em}
+.bo .tx b{display:block;font-size:15.5px;color:var(--sumi);line-height:1.45;margin:2px 0 4px}
+.bo .tx p{font-size:13px;color:var(--soft);line-height:1.6}
+.btn{display:block;text-align:center;background:var(--red);color:#fff;text-decoration:none;font-weight:900;font-size:14px;border-radius:12px;padding:11px 12px;margin-top:10px}
+/* more */
+.more h3{font-size:16px;font-weight:900;color:var(--sumi);margin-bottom:8px}
+.more ol,.more ul{padding-left:20px;font-size:14px}.more li{margin-bottom:6px}
+.more p{font-size:14px}
+.more .card{margin-bottom:14px}
+.next{border-left:6px solid var(--red)}
+.disc{font-size:12.5px;color:var(--soft)}
+.reset{margin-top:10px;font-size:13px;font-weight:700;color:var(--red);border:1.5px solid var(--red);border-radius:10px;padding:7px 14px}
+.foot{text-align:center;font-size:11.5px;color:var(--soft);padding:24px 16px 20px}
+.hd h1,.hd p,.card b,.tt b{text-wrap:pretty;word-break:auto-phrase}
+</style>
+</head>
+<body>
+<div class="strip">柔術の動きを学ぶための教材です。<br>指導者の代わりにはなりません。</div>
+
+<!-- HOME -->
+<section class="page" id="p-home">
+ <div class="hd"><span class="kick">ようこそ</span><h1>柔術からだマップ™</h1><p>白帯から黒帯まで170枚の図解シート＋特典5点</p></div>
+ <div class="wrap lift">
+  <div class="card" id="h-prog"></div>
+  <div class="sec">どこから始めますか</div>
+  <div class="big">
+   <a href="#sheets"><span class="ic" style="background:#1452A8"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="12" height="16" rx="2"/><path d="M9 21h10V7"/></svg></span><b>シート</b><span>5つの帯・170枚を帯と分類で探す</span></a>
+   <a href="#route"><span class="ic" style="background:#157A4E"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg></span><b>10週間ルート</b><span>次に学ぶシートがいつもわかる</span></a>
+   <a href="#review"><span class="ic" style="background:#6A3FA0"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg></span><b>問題で復習</b><span>学んだシートを短い問題で</span></a>
+   <a href="#bonus"><span class="ic" style="background:#7A4423"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 .5 6-1.5S14 5 12 9"/></svg></span><b>特典5点</b><span>PDFで開いて印刷できます</span></a>
+  </div>
+  <div class="sec">PDFをダウンロード</div>
+  <div class="dl" id="h-pdf"></div>
+  <p class="muted" style="margin-top:10px">PDFはA4で印刷できます。スマートフォンでは「ファイル」アプリやブックに保存すると、いつでも開けます。</p>
+ </div>
+</section>
+
+<!-- SHEETS -->
+<section class="page" id="p-sheets">
+ <div class="hd"><h1>シート</h1><p>5つの帯の章・170枚の図解シート。技の名前、英語名、番号で探せます。</p></div>
+ <div class="wrap lift">
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="技の名前・英語名・番号で検索" autocomplete="off"></label>
+  <div class="chips" id="lvchips"></div>
+  <div class="chips" id="chchips" style="margin-top:2px"></div>
+  <div id="chlist"></div>
+  <div class="cnt" id="cnt"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<!-- ROUTE -->
+<section class="page" id="p-route">
+ <div class="hd"><h1>10週間の学習ルート</h1><p>170枚を番号の順に読む週ごとの計画です。週に5日読み、残りの2日は復習と休みにします。今の段階に合う章だけを読んでもかまいません。</p></div>
+ <div class="wrap lift">
+  <div class="card" id="r-sum"></div>
+  <div class="sec">今週</div>
+  <div id="r-cur"></div>
+  <div class="sec">すべての週</div>
+  <div id="r-all"></div>
+ </div>
+</section>
+
+<!-- REVIEW -->
+<section class="page" id="p-review">
+ <div class="hd"><h1>復習</h1><p>学んだシートからの短い問題です。「もう一度」は明日、「わかった」は数日後にまた出てきます。</p></div>
+ <div class="wrap lift">
+  <div class="card stats" id="v-stats"></div>
+  <div class="chips" id="v-chips"></div>
+  <div class="cnt" id="v-cnt"></div>
+  <div class="card qc" id="v-q"></div>
+ </div>
+</section>
+
+<!-- BONUS -->
+<section class="page" id="p-bonus">
+ <div class="hd"><h1>特典</h1><p>本編と一緒に使う5つの特典です。PDFで開き、必要なページを印刷してください。</p></div>
+ <div class="wrap lift"><div class="bl" id="b-list"></div></div>
+</section>
+
+<!-- MORE -->
+<section class="page more" id="p-more">
+ <div class="hd"><h1>その他</h1><p>使い方、学習記録、ホーム画面への追加について。</p></div>
+ <div class="wrap lift">
+  <div class="card"><h3>使い方</h3><ol>
+   <li>「ルート」で今週のシートを確認し、1日3〜4枚を読みます。</li>
+   <li>シートを開いて図と3つの手順を読み、道場で確かめます。</li>
+   <li>読み終えたら「学習済みにする」を押します。ルートの進み具合に反映されます。</li>
+   <li>「復習」で、学んだシートの目的、手順、よくある間違いを問題で確認します。</li>
+   <li>印刷したいときは、ホームか「特典」からPDFを開きます。</li>
+  </ol></div>
+  <div class="card"><h3>ホーム画面に追加する</h3><ul>
+   <li>iPhone（Safari）：共有ボタン →「ホーム画面に追加」。</li>
+   <li>Android（Chrome）：右上のメニュー →「ホーム画面に追加」。</li>
+  </ul><p class="muted" style="margin-top:6px">アプリのように1回のタップで開けます。</p></div>
+  <div class="card"><h3>学習記録について</h3><p>学習済みのシート、お気に入り、復習の記録は、この端末のブラウザの中だけに保存されます。別の端末やブラウザでは、最初からの表示になります。</p><button class="reset" id="reset">学習記録をリセット</button></div>
+  <div class="card"><h3>安全のために</h3><ul><li>必ず指導者のもとで、マットの上でゆっくり練習します。投げ技は、受身を身につけてから行います。</li><li>絞め技と関節技は少しずつ力を加え、相手がタップしたらすぐに放します。</li><li>脚関節、手首の関節技、首に負担のかかる形には、帯や年齢による制限があります。シートの帯は学習の目安です。大会の最新の規則と先生の指示に従ってください。</li></ul></div>
+  <div class="card next"><h3>次のステップ</h3><ol>
+   <li>このページをブックマークするか、ホーム画面に追加します。</li>
+   <li>「ルート」の第1週・1日目（001〜004）を開きます。</li>
+   <li>次の稽古の前に、そのシートの「よくある間違い」を読み返します。</li>
+  </ol></div>
+  <div class="card"><h3>ご注意</h3><p class="disc">柔術からだマップ™は、柔術の動きを学ぶための教材です。指導者の指導に代わるものではなく、医療上の助言でもありません。帯の昇級・昇段は所属道場の指導者が判断します。いかなる柔術連盟・団体とも関係のない独立した教材です。イラストはAIで作成した学習用の図解です。</p></div>
+ </div>
+ <div class="foot">© 2026 柔術からだマップ™ · からだ図解ラボ</div>
+</section>
+
+<nav class="tabs" id="tabs">
+ <a href="#home" data-p="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>ホーム</a>
+ <a href="#sheets" data-p="sheets"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="12" height="16" rx="2"/><path d="M9 21h10V7"/></svg>シート</a>
+ <a href="#route" data-p="route"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg>ルート</a>
+ <a href="#review" data-p="review"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>復習</a>
+ <a href="#bonus" data-p="bonus"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 .5 6-1.5S14 5 12 9"/></svg>特典</a>
+ <a href="#more" data-p="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>その他</a>
+</nav>
+
+<div class="vw" id="vw">
+ <div class="top"><button class="x" id="vx" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt"><small id="vk"></small><b id="vt"></b></div><button class="fv" id="vf" aria-label="お気に入り"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 3 1.1-6.2L3 9.7l6.2-.9z"/></svg></button></div>
+ <div class="sc2" id="vs"><img id="vi" alt=""></div>
+ <div class="act"><button id="vp">前へ</button><button id="vz">拡大</button><button class="mk" id="vm">学習済みにする</button><button id="vn">次へ</button></div>
+</div>
+
+<script>
+const DATA={"ch":[{"id":"白","name":"白帯","f":"white","col":"#47617A"},{"id":"青","name":"青帯","f":"blue","col":"#1F5FC4"},{"id":"紫","name":"紫帯","f":"purple","col":"#6A3FA0"},{"id":"茶","name":"茶帯","f":"brown","col":"#7A4423"},{"id":"黒","name":"黒帯","f":"black","col":"#15181D"}],"sheets":[{"k":"S001","ch":"白","t":"ベースと姿勢","term":"Base & Posture","lv":"基礎","tag":"基礎","fig":"S027","steps":["襟と腰を押さえる","片足を引いて支える","背すじを伸ばす"],"goal":"安定した土台と姿勢を作り、崩されにくくする。","plus":"攻めにも守りにも、すぐ動き出せる。","err":"頭が前に落ち、背中が丸くなる。"},{"k":"S002","ch":"白","t":"エビ（ヒップエスケープ）","term":"Hip Escape / Shrimp","lv":"基礎","tag":"基礎","fig":"S002","steps":["片ひざを立てる","足で床を押す","腰を後ろへ逃がす"],"goal":"腰を動かし、相手との間に空間を作る。","plus":"多くのエスケープとガード戻しの土台になる。","err":"足で床を押さず、腕の力だけで動こうとする。"},{"k":"S003","ch":"白","t":"ブリッジ","term":"Bridge (Upa)","lv":"基礎","tag":"基礎","fig":"S019","steps":["かかとを寄せる","腰を高く上げる","横へ返る"],"goal":"腰を突き上げ、上の相手を崩す力を作る。","plus":"マウントなどのエスケープに直接つながる。","err":"足が遠く、腰が十分に上がらない。"},{"k":"S004","ch":"白","t":"テクニカルスタンドアップ","term":"Technical Stand-up","lv":"基礎","tag":"基礎","fig":"S004","steps":["手と足で支える","腰を浮かせる","脚を引いて立つ"],"goal":"相手から距離を保ち、安全に立ち上がる。","plus":"前の手で守りながら、構えに戻れる。","err":"腰を上げず、脚が途中で引っかかる。"},{"k":"S005","ch":"白","t":"後ろ受身","term":"Back Breakfall","lv":"基礎","tag":"基礎","fig":"S005","steps":["あごを引く","背中を丸める","両腕で床を打つ"],"goal":"後ろへ倒れるときの衝撃を分散する。","plus":"頭を打つ危険を減らす基本動作になる。","err":"あごが上がり、手を後ろにつく。"},{"k":"S006","ch":"白","t":"襟と袖のグリップ","term":"Collar & Sleeve Grips","lv":"基礎","tag":"基礎","fig":"S006","steps":["襟をつかむ","袖をつかむ","ひじを締めて引く"],"goal":"襟と袖を握り、相手の動きを制限する。","plus":"崩し・ガード・投げの起点にしやすい。","err":"腕だけで引き、ひじが外へ開く。"},{"k":"S007","ch":"白","t":"クローズドガード","term":"Closed Guard","lv":"ガード","tag":"ガード","fig":"S007","steps":["腰を近づける","両脚で胴をはさむ","足首を組む"],"goal":"相手を脚の中に捕らえ、距離を取らせない。","plus":"相手が下がりにくく、崩し・絞め・関節技へつなげやすい。","err":"腰が遠く、胴との間にすき間ができる。"},{"k":"S008","ch":"白","t":"オープンガード","term":"Open Guard","lv":"ガード","tag":"ガード","fig":"S008","steps":["襟と袖をつかむ","足を腰に当てる","脚で距離を保つ"],"goal":"足と手で距離を管理し、パスを防ぐ。","plus":"スイープや立ち上がりへ移りやすい。","err":"足が相手から離れ、間合いを失う。"},{"k":"S009","ch":"白","t":"ハーフガード","term":"Half Guard","lv":"ガード","tag":"ガード","fig":"S009","steps":["片脚をはさむ","横向きになる","脇を差す"],"goal":"相手の片脚をはさみ、パスを止める。","plus":"脇を差すと、起き上がりやすくなる。","err":"背中が床につき、平らにつぶされる。"},{"k":"S010","ch":"白","t":"バタフライガード","term":"Butterfly Guard","lv":"ガード","tag":"ガード","fig":"S010","steps":["足の甲を内にかける","脇を差す","胸を寄せて座る"],"goal":"両足の甲で、相手の腰を浮かせやすくする。","plus":"スイープや立ち上がりへ素早く移れる。","err":"背中から倒れ、上体の姿勢を失う。"},{"k":"S011","ch":"白","t":"ニーシールド","term":"Knee Shield","lv":"ガード","tag":"ガード","fig":"S011","steps":["横向きに構える","すねを胸に当てる","下の脚を掛ける"],"goal":"すねを盾にして、相手の上体を遠ざける。","plus":"距離を保ちながら次の攻めを選べる。","err":"ひざが下がり、盾の上から潰される。"},{"k":"S012","ch":"白","t":"マウント","term":"Mount","lv":"コントロール","tag":"コントロール","fig":"S012","steps":["両ひざではさむ","腰を低く落とす","手を広くつく"],"goal":"相手の胴にまたがり、上から制する。","plus":"安定して攻めの選択肢を増やせる。","err":"腰が高く浮き、前へ崩される。"},{"k":"S013","ch":"白","t":"サイドコントロール","term":"Side Control","lv":"コントロール","tag":"コントロール","fig":"S013","steps":["胸を合わせる","頭と脇を抱える","腰を低く保つ"],"goal":"胸の圧力で、相手の動きを抑える。","plus":"マウントやニーオンベリーへ移りやすい。","err":"腰が上がり、すき間にひざが入る。"},{"k":"S014","ch":"白","t":"ニーオンベリー","term":"Knee on Belly","lv":"コントロール","tag":"コントロール","fig":"S014","steps":["横につく","すねを腹に乗せる","足を遠くに置く"],"goal":"片すねで腹部を押さえ、上から制する。","plus":"相手の動きに合わせて素早く移れる。","err":"体重が前に寄り、支える足が近い。"},{"k":"S015","ch":"白","t":"バックコントロール","term":"Back Control","lv":"コントロール","tag":"コントロール","fig":"S015","steps":["背中に胸をつける","両腕で胸を抱える","足を内にかける"],"goal":"背後から離れず、相手の動きを抑える。","plus":"相手から見えにくい位置で攻められる。","err":"足首を前で組み、足を狙われる。"},{"k":"S016","ch":"白","t":"袈裟固め","term":"Kesa Gatame","lv":"コントロール","tag":"コントロール","fig":"S016","steps":["横に腰をつける","頭と腕を抱える","脚を大きく開く"],"goal":"頭と片腕を抱え、体重で抑え込む。","plus":"低い重心で相手の上体を制せる。","err":"体重が後ろに寄り、返される。"},{"k":"S017","ch":"白","t":"ノースサウス","term":"North-South","lv":"コントロール","tag":"コントロール","fig":"S017","steps":["頭側へ回る","胸を合わせる","両脇を抱える"],"goal":"頭側から胸を合わせ、上体を抑える。","plus":"相手の動きに合わせて左右へ移れる。","err":"頭が高く、体重が後ろに残る。"},{"k":"S018","ch":"白","t":"タートルの姿勢","term":"Turtle Position","lv":"コントロール","tag":"コントロール","fig":"S018","steps":["ひざを腹に寄せる","ひじをひざにつける","あごを引き首を守る"],"goal":"体を小さくまとめ、首と脇を守る。","plus":"ガード戻しや立ち上がりへつなげられる。","err":"ひじが開き、脇にすき間ができる。"},{"k":"S019","ch":"白","t":"マウントからのブリッジエスケープ","term":"Upa Mount Escape","lv":"エスケープ","tag":"エスケープ","fig":"S019","steps":["腕と足を封じる","腰を突き上げる","横へ返して上に"],"goal":"相手の支えを封じ、横へ返す。","plus":"返したあと、上の位置を取りやすい。","err":"腕だけを封じ、足を止め忘れる。"},{"k":"S020","ch":"白","t":"マウントからの肘膝エスケープ","term":"Elbow-Knee Mount Escape","lv":"エスケープ","tag":"エスケープ","fig":"S020","steps":["横を向き腰を押す","ひじとひざを寄せる","脚を戻し守る"],"goal":"すき間を作り、ガードへ戻る。","plus":"小さな動きを重ねて抜け出せる。","err":"背中が平らなまま、腕で押し上げる。"},{"k":"S021","ch":"白","t":"サイドからのガード戻し","term":"Side Control Guard Recovery","lv":"エスケープ","tag":"エスケープ","fig":"S021","steps":["首と腰に腕を置く","腰を逃がす","ひざを入れて戻す"],"goal":"空間を作り、脚を相手との間に戻す。","plus":"不利な位置から守りを組み直せる。","err":"両腕で押すだけで、腰が動かない。"},{"k":"S022","ch":"白","t":"サイドからの膝立ちエスケープ","term":"Side Control to Knees","lv":"エスケープ","tag":"エスケープ","fig":"S022","steps":["脇を差す","横を向く","ひざ立ちになる"],"goal":"脇を差し、ひざ立ちの姿勢へ戻る。","plus":"上体を起こし、脚への攻めに移れる。","err":"首を差し出し、脇が空いてしまう。"},{"k":"S023","ch":"白","t":"バックエスケープ","term":"Back Escape","lv":"エスケープ","tag":"エスケープ","fig":"S023","steps":["腕を両手で止める","肩を床へ滑らす","相手へ向き直る"],"goal":"首を守りながら、背後から抜け出す。","plus":"腰をずらし、正面の攻防に戻せる。","err":"首を守らず、先に足だけを外す。"},{"k":"S024","ch":"白","t":"ニーオンベリーエスケープ","term":"Knee on Belly Escape","lv":"エスケープ","tag":"エスケープ","fig":"S024","steps":["ひざを手で押す","腰を逃がす","ガードへ戻す"],"goal":"ひざを外し、ガードへ戻す。","plus":"腹部の圧力を減らし、距離を作れる。","err":"腕を伸ばしきり、腕を取られる。"},{"k":"S025","ch":"白","t":"袈裟固めエスケープ","term":"Kesa Gatame Escape","lv":"エスケープ","tag":"エスケープ","fig":"S025","steps":["胴を抱える","腰を近づける","ブリッジで返す"],"goal":"相手の胴を抱え、反対側へ返す。","plus":"体を密着させると力を伝えやすい。","err":"腰が遠く、腕の力だけで返そうとする。"},{"k":"S026","ch":"白","t":"ヘッドロックの外し方","term":"Headlock Defense","lv":"エスケープ","tag":"エスケープ","fig":"S025","steps":["胴を抱える","腰を近づける","返して上に"],"goal":"床で頭を抱えられた形から抜け出す。","plus":"頭を抜いたあと、上の位置を取りやすい。","err":"頭だけを力まかせに引き抜こうとする。"},{"k":"S027","ch":"白","t":"クローズドガードを開く（膝立ち）","term":"Kneeling Guard Opening","lv":"パスガード","tag":"パスガード","fig":"S027","steps":["襟と腰を押さえる","片ひざを後ろへ引く","足首を開かせる"],"goal":"姿勢を保ち、組んだ足首を開く。","plus":"低い重心のまま、パスへ移りやすい。","err":"前にかがみ、上体を崩される。"},{"k":"S028","ch":"白","t":"クローズドガードを開く（立ち）","term":"Standing Guard Opening","lv":"パスガード","tag":"パスガード","fig":"S028","steps":["袖を制して立つ","腰を前に出す","ひざを押し開く"],"goal":"立ち上がり、重さで足首を開かせる。","plus":"開いた直後にパスへ移りやすい。","err":"袖を離して立ち、足をすくわれる。"},{"k":"S029","ch":"白","t":"トレアンドパス","term":"Toreando Pass","lv":"パスガード","tag":"パスガード","fig":"S029","steps":["両ひざを握る","脚を横へ流す","横へ回り込む"],"goal":"両脚を横へ流し、素早く側面へ回る。","plus":"脚に絡まれにくい距離で動ける。","err":"手だけで押し、足が止まってしまう。"},{"k":"S030","ch":"白","t":"ニーカットパス","term":"Knee Cut Pass","lv":"パスガード","tag":"パスガード","fig":"S030","steps":["脇を差す","ひざを斜めに滑らす","横につき抑える"],"goal":"ひざで太ももを越え、側面へ抜ける。","plus":"胸の圧力を保ちながら進める。","err":"頭が下がり、脇を差し返される。"},{"k":"S031","ch":"白","t":"ダブルアンダーパス","term":"Double Under Pass","lv":"パスガード","tag":"パスガード","fig":"S031","steps":["両脚を下から抱える","腰を持ち上げる","横へ回り抑える"],"goal":"両脚を抱えて腰を浮かせ、側面へ回る。","plus":"相手の腰の動きを大きく制限できる。","err":"頭が下がり、三角絞めに入られる。"},{"k":"S032","ch":"白","t":"オーバーアンダーパス","term":"Over-Under Pass","lv":"パスガード","tag":"パスガード","fig":"S032","steps":["上下に腕を通す","肩で腹を押す","脚を越えて回る"],"goal":"片腕は上、片腕は下から脚を制する。","plus":"低い圧力で相手の腰を固定できる。","err":"腰が高く、脚を戻すすき間ができる。"},{"k":"S033","ch":"白","t":"ハーフガードパス（クロスフェイス）","term":"Crossface Half Guard Pass","lv":"パスガード","tag":"パスガード","fig":"S033","steps":["頭を抱え肩で押す","脇を差して寝かす","ひざを抜き抑える"],"goal":"上体を固定し、挟まれた脚を抜く。","plus":"相手の向きを制し、起き上がりを防げる。","err":"先に脚を抜こうとし、上体が浮く。"},{"k":"S034","ch":"白","t":"シザースイープ","term":"Scissor Sweep","lv":"スイープ","tag":"スイープ","fig":"S034","steps":["襟と袖を握る","すねを腹に当てる","脚をはさみ返す"],"goal":"脚をはさむ動きで、相手を横へ返す。","plus":"返したあと、マウントへ進みやすい。","err":"相手を引き出さず、脚だけで返す。"},{"k":"S035","ch":"白","t":"ヒップバンプスイープ","term":"Hip Bump Sweep","lv":"スイープ","tag":"スイープ","fig":"S035","steps":["起きて手をつく","肩ごしに腕を抱える","腰で押して返す"],"goal":"上体を起こし、腰の力で後ろへ返す。","plus":"相手が体を起こした場面で使いやすい。","err":"腰を上げず、腕だけで引き倒そうとする。"},{"k":"S036","ch":"白","t":"フラワースイープ","term":"Flower Sweep","lv":"スイープ","tag":"スイープ","fig":"S036","steps":["袖とズボンを握る","脚を高く振る","横へ返して上に"],"goal":"腕と脚の支えを外し、横へ返す。","plus":"脚を振る勢いで、大きく崩しやすい。","err":"体の向きを変えず、脚だけで押す。"},{"k":"S037","ch":"白","t":"バタフライスイープ","term":"Butterfly Sweep","lv":"スイープ","tag":"スイープ","fig":"S037","steps":["脇を差し袖を握る","倒れて跳ね上げる","返して上を取る"],"goal":"足の甲で腰を持ち上げ、横へ返す。","plus":"相手の前への力を利用しやすい。","err":"真後ろに倒れ、相手の重さを受ける。"},{"k":"S038","ch":"白","t":"両足首すくいスイープ","term":"Double Ankle Sweep","lv":"スイープ","tag":"スイープ","fig":"S038","steps":["両足首をつかむ","ひざで腰を押す","起きて上を取る"],"goal":"両足首を止め、後ろへ倒す。","plus":"立って守りを開く相手に使いやすい。","err":"足首から手が離れ、一歩下がられる。"},{"k":"S039","ch":"白","t":"腕十字（マウント）","term":"Armbar from Mount","lv":"一本技","tag":"一本技","fig":"S039","steps":["腕を胸に抱える","脚を頭側へ回す","腰を寄せ腕を伸ばす"],"goal":"腕を両脚の間に固定し、ひじを制する。","plus":"両脚で上体を抑えながら極められる。","err":"ひざが開き、ひじが抜けてしまう。"},{"k":"S040","ch":"白","t":"腕十字（クローズドガード）","term":"Armbar from Guard","lv":"一本技","tag":"一本技","fig":"S040","steps":["袖とひじを制する","腰を切り横を向く","脚をかけ腕を伸ばす"],"goal":"腰の向きを変え、両脚で腕を固定する。","plus":"三角絞めやスイープにもつなげやすい。","err":"腰が遠く、正面を向いたまま伸ばす。"},{"k":"S041","ch":"白","t":"三角絞め","term":"Triangle Choke","lv":"一本技","tag":"一本技","fig":"S041","steps":["片腕だけを入れる","脚を肩にかける","四の字に組み締める"],"goal":"両脚で首と片腕を囲み、圧力をかける。","plus":"腕十字やスイープにもつなげやすい。","err":"足首だけを組み、角度を作らない。"},{"k":"S042","ch":"白","t":"裸絞め","term":"Rear Naked Choke","lv":"一本技","tag":"一本技","fig":"S042","steps":["背中に密着する","腕を首に回す","上腕をつかみ締める"],"goal":"背後から両腕で首を囲み、制する。","plus":"道着を握らずに使える基本技になる。","err":"あごの上から、力だけで締める。"},{"k":"S043","ch":"白","t":"キムラ","term":"Kimura","lv":"一本技","tag":"一本技","fig":"S043","steps":["手首をつかむ","腕を四の字に組む","胸へ引きつける"],"goal":"曲げた腕を両手で固定し、肩を制する。","plus":"スイープや他の攻めにもつなげやすい。","err":"腕だけで引き、体を密着させない。"},{"k":"S044","ch":"白","t":"アメリカーナ","term":"Americana","lv":"一本技","tag":"一本技","fig":"S044","steps":["手首を床に押さえる","自分の手首を握る","肘を寄せて上げる"],"goal":"曲げた腕を両腕で固定し、肩の動きを制する。","plus":"上から体重で押さえながら、落ち着いて攻められる。","err":"手首が床から浮き、相手の腕が抜ける。"},{"k":"S045","ch":"白","t":"ギロチンチョーク","term":"Guillotine Choke","lv":"一本技","tag":"一本技","fig":"S045","steps":["首に腕を回す","両手をしっかり組む","脚を閉じて絞める"],"goal":"前に出た頭を抱え、前腕で首を制する。","plus":"頭を下げて入る相手に合わせやすい。","err":"腕の力だけで引き、脚と腰を使わない。"},{"k":"S046","ch":"白","t":"十字絞め","term":"Cross Collar Choke","lv":"一本技","tag":"一本技","fig":"S046","steps":["片手を襟の奥へ","反対の襟も握る","肘を引いて絞める"],"goal":"交差した両手で襟を握り、首の両側を制する。","plus":"道着を生かし、ガードでもマウントでも使える。","err":"最初の手が浅く、手首が首に届かない。"},{"k":"S047","ch":"白","t":"オモプラッタ","term":"Omoplata","lv":"一本技","tag":"一本技","fig":"S047","steps":["脚を肩に掛ける","体を起こして座る","前へ体を倒す"],"goal":"両脚で相手の腕を包み、肩を制する。","plus":"極まらなくても、スイープへつなげやすい。","err":"相手の腰を押さえず、前転で逃げられる。"},{"k":"S048","ch":"白","t":"両脚タックル","term":"Double Leg Takedown","lv":"テイクダウン","tag":"テイクダウン","fig":"S048","steps":["腰を落とす","膝をつき踏み込む","両脚を抱えて倒す"],"goal":"低く入り、両脚を抱えて相手を後ろへ倒す。","plus":"倒した後、そのまま上の体勢を取りやすい。","err":"背中が丸まり、頭が下を向く。"},{"k":"S049","ch":"白","t":"片脚タックル","term":"Single Leg Takedown","lv":"テイクダウン","tag":"テイクダウン","fig":"S049","steps":["片脚を抱える","頭を内側につける","回って倒す"],"goal":"片脚を持ち上げ、残った足のバランスを崩す。","plus":"倒し方が多く、ほかの技へも変えやすい。","err":"頭が離れて下がり、首を抱えられる。"},{"k":"S050","ch":"白","t":"大外刈","term":"Osoto Gari","lv":"テイクダウン","tag":"テイクダウン","fig":"S050","steps":["足の横へ踏み込む","胸を合わせる","脚を後ろへ刈る"],"goal":"相手を後ろへ崩し、支えの脚を外から刈る。","plus":"前に押す流れから、そのまま入りやすい。","err":"踏み込みが浅く、上体が後ろに残る。"},{"k":"S051","ch":"青","t":"内股","term":"Uchi-mata","lv":"テイクダウン","tag":"テイクダウン","fig":"S051","steps":["前へ引き出す","背中を向けて入る","内ももを跳ね上げる"],"goal":"前へ崩し、内ももを跳ね上げて投げる。","plus":"組んだまま、大きく相手を崩せる。","err":"頭から突っ込む。顔は横へ向ける。"},{"k":"S052","ch":"青","t":"体落","term":"Tai Otoshi","lv":"テイクダウン","tag":"テイクダウン","fig":"S052","steps":["前へ引き出す","脚を横へ伸ばす","引き手で前へ落とす"],"goal":"伸ばした脚を支点に、両手で前へ落とす。","plus":"腰に乗せずに、両手の崩しで投げられる。","err":"腰を相手につけ、脚で払おうとする。"},{"k":"S053","ch":"青","t":"背負投","term":"Seoi Nage","lv":"テイクダウン","tag":"テイクダウン","fig":"S053","steps":["前へ引き出す","腰を低く入れる","背負って前へ投げる"],"goal":"背中を密着させ、肩越しに前へ投げる。","plus":"相手より低く入ることで、力に頼らず投げやすい。","err":"膝が伸びたままで、腰が高い。"},{"k":"S054","ch":"青","t":"カラードラッグ","term":"Collar Drag","lv":"テイクダウン","tag":"テイクダウン","fig":"S054","steps":["襟を深く握る","斜め後ろへ引く","背中側へ回る"],"goal":"襟を引いて前へ崩し、背中側へ回る。","plus":"前へ出てくる相手の勢いを利用できる。","err":"自分が動かず、腕の力だけで引く。"},{"k":"S055","ch":"青","t":"アンクルピック","term":"Ankle Pick","lv":"テイクダウン","tag":"テイクダウン","fig":"S055","steps":["襟を引き下げる","かかとをつかむ","足を引いて押す"],"goal":"前足に体重を乗せ、かかとを引いて倒す。","plus":"深く飛び込まずに、足元を攻められる。","err":"相手の体重が乗る前に、手を伸ばす。"},{"k":"S056","ch":"青","t":"スパイダーガード","term":"Spider Guard","lv":"ガード","tag":"ガード","fig":"S056","steps":["両袖を握る","足裏を肘の内側へ","片脚を伸ばして張る"],"goal":"袖と足で両腕を制し、距離を保つ。","plus":"相手の手を止め、左右に崩しやすい。","err":"袖がゆるみ、足が腕から外れる。"},{"k":"S057","ch":"青","t":"デラヒーバガード","term":"De La Riva Guard","lv":"ガード","tag":"ガード","fig":"S057","steps":["足首を握る","外から脚を掛ける","反対の足で押す"],"goal":"前足に外から脚を掛け、足元を崩す。","plus":"スイープやバックへつなげやすい。","err":"掛けた足がゆるみ、膝を外される。"},{"k":"S058","ch":"青","t":"リバースデラヒーバガード","term":"Reverse De La Riva","lv":"ガード","tag":"ガード","fig":"S058","steps":["足首を握る","内側から脚を掛ける","反対の足を腰へ"],"goal":"前足に内側から脚を掛け、前進を止める。","plus":"膝を入れてくるパスに対応しやすい。","err":"背中が床につき、横向きを保てない。"},{"k":"S059","ch":"青","t":"ラッソーガード","term":"Lasso Guard","lv":"ガード","tag":"ガード","fig":"S059","steps":["袖を握る","腕に脚を巻く","反対の足を腰へ"],"goal":"袖と脚で片腕を巻き込み、動きを制する。","plus":"片腕を強く固定し、距離を保てる。","err":"袖が遠く、巻いた脚にすき間ができる。"},{"k":"S060","ch":"青","t":"カラースリーブガード","term":"Collar-Sleeve Guard","lv":"ガード","tag":"ガード","fig":"S060","steps":["襟と袖を握る","足を腰に当てる","脚を伸ばして張る"],"goal":"襟と袖を握り、足で押して距離を操る。","plus":"三角絞めやスイープへつなげやすい。","err":"手足の張りがなく、間合いを詰められる。"},{"k":"S061","ch":"青","t":"シッティングガード","term":"Seated Guard","lv":"ガード","tag":"ガード","fig":"S061","steps":["座って片膝を立てる","片手を後ろにつく","前の手で距離を取る"],"goal":"座ったまま動き、攻めと立ち上がりに備える。","plus":"前後左右に動きやすく、すぐに立てる。","err":"両手を床につき、上体が後ろへ倒れる。"},{"k":"S062","ch":"青","t":"Xガード","term":"X-Guard","lv":"ガード","tag":"ガード","fig":"S062","steps":["股下へ入る","片脚を肩に乗せる","両足を交差して張る"],"goal":"股下で両足を交差し、相手の脚を開かせる。","plus":"立った相手の足元を大きく崩せる。","err":"腰が遠く、足の張りが弱い。"},{"k":"S063","ch":"青","t":"シングルレッグX","term":"Single Leg X","lv":"ガード","tag":"ガード","fig":"S063","steps":["足首を抱える","足を腰に当てる","両膝で脚をはさむ"],"goal":"片脚を両脚で制し、立った相手を崩す。","plus":"スイープやXガードへつなげやすい。","err":"膝が開き、相手の脚が抜ける。"},{"k":"S064","ch":"青","t":"ディープハーフガード","term":"Deep Half Guard","lv":"ガード","tag":"ガード","fig":"S064","steps":["股下へもぐる","太ももを抱える","両脚で脚をはさむ"],"goal":"相手の腰の下に入り、重心を下から動かす。","plus":"重い相手でも、横へ転がしやすい。","err":"頭が外に残り、上体を押さえられる。"},{"k":"S065","ch":"青","t":"Zガード","term":"Z-Guard","lv":"ガード","tag":"ガード","fig":"S065","steps":["体を横に向ける","すねを胸の前へ","下の脚を掛ける"],"goal":"上のすねを盾にし、相手の圧力を止める。","plus":"距離を保ち、脇を差す準備ができる。","err":"膝が下がり、胸を合わせられる。"},{"k":"S066","ch":"青","t":"振り子スイープ","term":"Pendulum Sweep","lv":"スイープ","tag":"スイープ","fig":"S066","steps":["袖と脚を抱える","脚を大きく振る","相手を横へ返す"],"goal":"脚を振り子のように振り、横へ返す。","plus":"脚の勢いを使い、マウントへ進みやすい。","err":"腰の角度を変えず、正面のまま振る。"},{"k":"S067","ch":"青","t":"スパイダースイープ","term":"Spider Sweep","lv":"スイープ","tag":"スイープ","fig":"S067","steps":["足で両腕を張る","片足を膝横へ下ろす","袖を引いて倒す"],"goal":"片腕を引き、同じ側の膝を足で払う。","plus":"手で支えられない方向へ倒せる。","err":"袖を放し、相手に手をつかれる。"},{"k":"S068","ch":"青","t":"デラヒーバスイープ","term":"De La Riva Sweep","lv":"スイープ","tag":"スイープ","fig":"S068","steps":["脚を掛け足首を握る","反対の足で押す","起きて上を取る"],"goal":"前足を止めたまま、腰を押して後ろへ倒す。","plus":"相手の足を持ったまま、上を取りやすい。","err":"足首を放し、後ろへ下がられる。"},{"k":"S069","ch":"青","t":"Xガードスイープ","term":"X-Guard Sweep","lv":"スイープ","tag":"スイープ","fig":"S069","steps":["両足で脚を押し開く","相手を後ろへ倒す","起きて上を取る"],"goal":"両足で脚を押し開き、重心を後ろへ崩す。","plus":"持った脚を放さずに、パスへ進める。","err":"倒した後に寝たままで、起きない。"},{"k":"S070","ch":"青","t":"ハーフガードからのアンダーフックスイープ","term":"Underhook Half Guard Sweep","lv":"スイープ","tag":"スイープ","fig":"S070","steps":["脇を差す","膝立ちになる","脚を抱えて倒す"],"goal":"脇を差して起き、脚を抱えて横へ倒す。","plus":"返せなくても、背中側へ回りやすい。","err":"頭が下がり、首を抱えられる。"},{"k":"S071","ch":"青","t":"シットアップスイープ","term":"Sit-up Sweep","lv":"スイープ","tag":"スイープ","fig":"S071","steps":["脚に腕を回す","上体を起こす","肩で押して倒す"],"goal":"片脚を抱えて起き、肩で押して後ろへ倒す。","plus":"座った姿勢から、すぐに上を取りにいける。","err":"脚との間が空き、足を引き抜かれる。"},{"k":"S072","ch":"青","t":"レッグドラッグ","term":"Leg Drag","lv":"パスガード","tag":"パスガード","fig":"S072","steps":["足首を握る","片脚を横へ引く","胸で押さえる"],"goal":"片脚を体の前へ流し、腰の向きを固定する。","plus":"背中側へも回りやすい形を作れる。","err":"脚を放し、相手に正面へ戻られる。"},{"k":"S073","ch":"青","t":"スタックパス","term":"Stack Pass","lv":"パスガード","tag":"パスガード","fig":"S073","steps":["両脚を肩に担ぐ","前へ重心をかける","横へ回って抜ける"],"goal":"両脚を担いで腰を浮かせ、横へ抜ける。","plus":"脚の動きを止めながら、近くで進める。","err":"頭が下がり、三角絞めに入られる。"},{"k":"S074","ch":"青","t":"スマッシュパス","term":"Smash Pass","lv":"パスガード","tag":"パスガード","fig":"S074","steps":["両膝を横へ倒す","腰に体重をかける","脚を越えて押さえる"],"goal":"両膝をまとめてつぶし、腰の動きを止める。","plus":"膝の盾を崩し、確実に進みやすい。","err":"体重が膝に残り、相手の腰が動く。"},{"k":"S075","ch":"青","t":"ロングステップパス","term":"Long Step Pass","lv":"パスガード","tag":"パスガード","fig":"S075","steps":["上体を押さえる","後ろ脚を大きく回す","脚を越えて押さえる"],"goal":"腰を返して脚を大きく回し、横へ抜ける。","plus":"ニーカットを止められた時に切り替えやすい。","err":"上体が離れ、背中を取られる。"},{"k":"S076","ch":"青","t":"Xパス","term":"X-Pass","lv":"パスガード","tag":"パスガード","fig":"S076","steps":["膝をしっかり持つ","脚を横へ流す","足を引いて回る"],"goal":"膝を横へ流し、足を引いて素早く抜ける。","plus":"立ったまま、軽く動いて抜けられる。","err":"手だけで押し、足が動かない。"},{"k":"S077","ch":"青","t":"スパイダーガードの外し方","term":"Spider Guard Opening","lv":"パスガード","tag":"パスガード","fig":"S077","steps":["姿勢を起こす","手首を回して握る","足を腕から外す"],"goal":"腕に当たる足を外し、パスの準備をする。","plus":"両腕が自由になり、次のパスへ進める。","err":"前かがみのまま、腕の力で押し合う。"},{"k":"S078","ch":"青","t":"アームドラッグからバック","term":"Arm Drag to Back","lv":"バックテイク","tag":"バックテイク","fig":"S078","steps":["手首を握る","腕を横へ引く","背中へ回る"],"goal":"腕を横へ引き、空いた背中へ回る。","plus":"正面の押し合いを避けて動ける。","err":"腕だけを引き、自分の腰が動かない。"},{"k":"S079","ch":"青","t":"タートルからのシートベルト","term":"Seatbelt from Turtle","lv":"バックテイク","tag":"バックテイク","fig":"S079","steps":["背中に胸をつける","肩と脇から抱える","片足を腰の横へ"],"goal":"肩と脇から抱え、背中に密着する。","plus":"離れにくく、バックコントロールへ進める。","err":"前に乗りすぎ、頭越しに落とされる。"},{"k":"S080","ch":"青","t":"マウントからのバックテイク","term":"Mount to Back Take","lv":"バックテイク","tag":"バックテイク","fig":"S080","steps":["横向きに合わせる","肩と脇から抱える","両足を内側へ掛ける"],"goal":"横を向いた相手に合わせ、背中を取る。","plus":"逃げる動きを、次の攻めに変えられる。","err":"腰が浮き、膝を抜かれる。"},{"k":"S081","ch":"青","t":"送襟絞","term":"Bow and Arrow Choke","lv":"一本技","tag":"一本技","fig":"S081","steps":["襟を深く握る","ズボンの膝を握る","体を開いて絞める"],"goal":"襟と脚を引き、弓を引く形で首を制する。","plus":"背中側から、全身の力を使える。","err":"襟の握りが浅く、体の角度がない。"},{"k":"S082","ch":"青","t":"片羽絞","term":"Kata-ha-jime","lv":"一本技","tag":"一本技","fig":"S082","steps":["襟を深く握る","脇から腕を上げる","頭の後ろへ手を通す"],"goal":"襟と片腕を制し、背中側から首を絞める。","plus":"片腕を封じ、相手の防御を減らせる。","err":"胸が離れ、上げた腕が抜ける。"},{"k":"S083","ch":"青","t":"肩固め","term":"Arm Triangle","lv":"一本技","tag":"一本技","fig":"S083","steps":["腕を首へ押しつける","頭で腕を押さえる","両手を組んで絞める"],"goal":"相手の腕と自分の腕で、首の両側を制する。","plus":"体の重みを使い、安定して攻められる。","err":"頭が離れ、相手の肘が戻る。"},{"k":"S084","ch":"青","t":"エゼキエルチョーク","term":"Ezekiel Choke","lv":"一本技","tag":"一本技","fig":"S084","steps":["首の後ろへ腕を通す","自分の袖口を握る","前腕を前へ送る"],"goal":"自分の袖を使い、両腕で首をはさむ。","plus":"相手の襟を取れない時にも使える。","err":"肘が開き、首との間にすき間ができる。"},{"k":"S085","ch":"青","t":"ループチョーク","term":"Loop Choke","lv":"一本技","tag":"一本技","fig":"S085","steps":["襟をゆるく握る","頭を下げさせる","首の後ろへ手を回す"],"goal":"襟の輪に頭を入れ、首を制する。","plus":"頭を下げて進む相手に合わせやすい。","err":"襟が張りすぎ、頭を入れる余裕がない。"},{"k":"S086","ch":"青","t":"三角絞め（マウント）","term":"Mounted Triangle","lv":"一本技","tag":"一本技","fig":"S086","steps":["高い位置で乗る","片脚を首へ回す","足首を膝裏で組む"],"goal":"マウントから両脚で、首と片腕を挟む。","plus":"上の体勢を保ちながら攻められる。","err":"腰が下がり、相手に肘を戻される。"},{"k":"S087","ch":"青","t":"ストレートアンクルロック","term":"Straight Ankle Lock","lv":"一本技","tag":"一本技","fig":"S087","steps":["足首を抱える","両脚で脚を固定","背を反らす"],"goal":"足首を抱え、相手の脚全体を固定する。","plus":"脚で腰を抑えるため、距離を保ちやすい。","err":"膝が開き、相手の脚が抜けてしまう。"},{"k":"S088","ch":"青","t":"腕固め","term":"Straight Armlock","lv":"一本技","tag":"一本技","fig":"S088","steps":["手首を肩で挟む","肘に両手を添える","胸へ引きつける"],"goal":"伸びた相手の腕を、肩と両手で固定する。","plus":"ガードの中から、離れず腕を狙える。","err":"肘の向きがずれ、腕が曲がってしまう。"},{"k":"S089","ch":"青","t":"腕十字のディフェンス","term":"Armbar Defense","lv":"エスケープ","tag":"エスケープ","fig":"S089","steps":["両手を組む","体重を前へ","肘を抜く"],"goal":"腕を守りながら、肘を安全な位置へ戻す。","plus":"上体を近づけ、伸ばされる力を減らす。","err":"腕だけで引き、姿勢が高くなる。"},{"k":"S090","ch":"青","t":"三角絞めのディフェンス","term":"Triangle Defense","lv":"エスケープ","tag":"エスケープ","fig":"S090","steps":["上体を起こす","片膝を立てる","両脚をほどく"],"goal":"姿勢を戻し、首まわりの空間をつくる。","plus":"背筋を伸ばすと、締まりにくくなる。","err":"頭を下げたまま、力で抜こうとする。"},{"k":"S091","ch":"紫","t":"ワームガード","term":"Worm Guard","lv":"ガード","tag":"ガード","fig":"S091","steps":["襟を引き出す","脚の裏へ通す","すねに巻き持つ"],"goal":"相手の襟で、脚と自分のすねをつなぐ。","plus":"相手が離れにくく、崩しを続けやすい。","err":"襟がゆるく、すねとの間が空く。"},{"k":"S092","ch":"紫","t":"50/50ガード","term":"50/50 Guard","lv":"ガード","tag":"ガード","fig":"S092","steps":["正面で脚を絡める","脚を三角に組む","上体を起こす"],"goal":"互いの脚を絡め、同じ形で組み合う。","plus":"脚を捕らえ、スイープの起点をつくれる。","err":"膝をひねり、寝たまま動きを止める。"},{"k":"S093","ch":"紫","t":"Kガード","term":"K-Guard","lv":"ガード","tag":"ガード","fig":"S093","steps":["横向きになる","近い脚を抱える","両脚で腰を挟む"],"goal":"片脚を深く抱え、下から角度をつくる。","plus":"崩しや背後への回り込みへつなげやすい。","err":"背中が平らで、腕の抱えが浅い。"},{"k":"S094","ch":"紫","t":"スクイッドガード","term":"Squid Guard","lv":"ガード","tag":"ガード","fig":"S094","steps":["近い脚を抱える","襟を膝に回す","襟を握り固定"],"goal":"近い脚と腕を、相手の襟でまとめて固定する。","plus":"前脚が下がりにくく、横へ崩しやすい。","err":"腕の差しが浅く、襟がゆるむ。"},{"k":"S095","ch":"紫","t":"ラバーガード","term":"Rubber Guard","lv":"ガード","tag":"ガード","fig":"S095","steps":["頭を引き下げる","脚を肩へ上げる","頭と脚で姿勢を保つ"],"goal":"脚と腕で、相手の低い姿勢を保つ。","plus":"片手が空き、次の攻めを選びやすい。","err":"体が硬いまま、膝を無理に曲げる。"},{"k":"S096","ch":"紫","t":"インバーテッドガード","term":"Inverted Guard","lv":"ガード","tag":"ガード","fig":"S096","steps":["腰を上げる","肩で支え回る","脚を向け直す"],"goal":"足越しに向き合い、ガードを戻す。","plus":"横へ回られても、脚を間に戻しやすい。","err":"首に体重を乗せ、真上に転がる。"},{"k":"S097","ch":"紫","t":"デラヒーバX","term":"De La Riva X","lv":"ガード","tag":"ガード","fig":"S097","steps":["外から脚を掛ける","奥脚に足を掛ける","両足で崩す"],"goal":"両足を交差気味に使い、二本の脚を抑える。","plus":"前後の足を同時に止め、崩しやすい。","err":"足の掛かりが浅く、距離が離れる。"},{"k":"S098","ch":"紫","t":"ウェイターポジション","term":"Waiter Position","lv":"ガード","tag":"ガード","fig":"S098","steps":["腰の下へ入る","遠い脚を抱える","すねを膝下へ"],"goal":"相手の重心の下で、片脚をすねに乗せる。","plus":"下から持ち上げ、横へ崩す準備ができる。","err":"背中が平らで、腰の下に入れない。"},{"k":"S099","ch":"紫","t":"ラペルガード","term":"Lapel Guard","lv":"ガード","tag":"ガード","fig":"S099","steps":["襟を引き出す","脚に巻く","持ち替えて張る"],"goal":"相手の襟を使い、片脚を固定する。","plus":"袖だけより長く、相手の動きを抑えられる。","err":"襟を張らず、足で距離を取らない。"},{"k":"S100","ch":"紫","t":"ベリンボロ","term":"Berimbolo","lv":"トランジション","tag":"トランジション","fig":"S100","steps":["相手を座らせる","肩で回る","腰をつかむ"],"goal":"下から回り、相手の背後へ近づく。","plus":"崩した流れのまま、背中を狙える。","err":"首で回り、相手の腰から離れる。"},{"k":"S101","ch":"紫","t":"キスオブザドラゴン","term":"Kiss of the Dragon","lv":"トランジション","tag":"トランジション","fig":"S101","steps":["足首を持つ","股下へ回る","背後へ出る"],"goal":"相手の両脚の間を通り、背後へ回る。","plus":"立っている相手の後ろへ直接向かえる。","err":"相手から遠く、途中で回転が止まる。"},{"k":"S102","ch":"紫","t":"クラブライド","term":"Crab Ride","lv":"トランジション","tag":"トランジション","fig":"S102","steps":["背後で座る","両足を膝裏へ","腰を引き寄せる"],"goal":"背後から両足を掛け、腰を支配する。","plus":"相手が向き直りにくく、背中へ進める。","err":"胸と腰が離れ、足だけで支える。"},{"k":"S103","ch":"紫","t":"トラックポジション","term":"Truck Position","lv":"トランジション","tag":"トランジション","fig":"S103","steps":["片脚を絡める","両脚で挟む","足先を手で抑える"],"goal":"片脚を両脚で挟み、背後の角度を保つ。","plus":"逃げにくく、背後への移行を選べる。","err":"腰が離れ、相手の脚が抜ける。"},{"k":"S104","ch":"紫","t":"グランビーロール","term":"Granby Roll","lv":"トランジション","tag":"トランジション","fig":"S104","steps":["片肩を下げる","両肩に沿い回る","脚で向き直る"],"goal":"背後の相手に対し、回って正面を向く。","plus":"体を丸め、ガードへ戻る道をつくる。","err":"頭頂や首を支点にして回る。"},{"k":"S105","ch":"紫","t":"ウェイタースイープ","term":"Waiter Sweep","lv":"スイープ","tag":"スイープ","fig":"S105","steps":["遠い脚を抱える","すねで持ち上げる","横へ倒し上へ"],"goal":"相手の片脚を持ち上げ、横へ倒す。","plus":"重心の下から、小さな力で崩しやすい。","err":"抱えた脚を先に放し、手をつかれる。"},{"k":"S106","ch":"紫","t":"テクニカルスイープ","term":"Technical Lift Sweep","lv":"スイープ","tag":"スイープ","fig":"S106","steps":["足首を引きつける","手をつき腰を上げ","脚を引き立つ"],"goal":"足を引き上げながら立ち、相手を倒す。","plus":"倒した後、立った姿勢で上になれる。","err":"手を遠くにつき、腰が浮かない。"},{"k":"S107","ch":"紫","t":"オモプラッタスイープ","term":"Omoplata Sweep","lv":"スイープ","tag":"スイープ","fig":"S107","steps":["腕を脚で挟む","帯を持ち起きる","前転に付いて上へ"],"goal":"腕を脚で固定し、前へ回して上になる。","plus":"相手が前へ逃げる動きに合わせやすい。","err":"帯を持たず、相手の腰から離れる。"},{"k":"S108","ch":"紫","t":"ディープハーフスイープ","term":"Deep Half Sweep","lv":"スイープ","tag":"スイープ","fig":"S108","steps":["腰の下へ入る","片脚を強く抱く","回って上になる"],"goal":"腰の下から回転し、上の位置を取る。","plus":"相手の体重の下に入り、崩しやすい。","err":"頭が外に出ず、脚の抱えがゆるむ。"},{"k":"S109","ch":"紫","t":"ラッソースイープ","term":"Lasso Sweep","lv":"スイープ","tag":"スイープ","fig":"S109","steps":["腕に脚を巻く","膝裏を持つ","横へ倒す"],"goal":"巻いた脚で腕を抑え、横へ倒す。","plus":"腕と脚を止め、手をつかれにくくする。","err":"袖がゆるみ、巻いた脚が浅い。"},{"k":"S110","ch":"紫","t":"バルーンスイープ","term":"Balloon Sweep","lv":"スイープ","tag":"スイープ","fig":"S110","steps":["両足を腰に当てる","引き寄せて浮かす","後転して上へ"],"goal":"足で腰を浮かせ、頭越しに返す。","plus":"前へ来る力を、そのまま使いやすい。","err":"引く力が弱く、足だけで押す。"},{"k":"S111","ch":"紫","t":"トマホークスイープ","term":"Tomahawk Sweep","lv":"スイープ","tag":"スイープ","fig":"S111","steps":["両足で脚を止める","上体を起こす","腕で腰を押す"],"goal":"足を止め、腕で腰を押して後ろへ倒す。","plus":"相手が立った場面で、すぐ崩しを狙える。","err":"腰が遠く、腕だけで押してしまう。"},{"k":"S112","ch":"紫","t":"ボディロックパス","term":"Body Lock Pass","lv":"パスガード","tag":"パスガード","fig":"S112","steps":["腰に腕を回す","頭を胸につける","脚を越えて横へ"],"goal":"腰を抱えて動きを止め、横へ抜ける。","plus":"近い距離で、相手の腰を抑えられる。","err":"腰が高く、相手の膝が間に入る。"},{"k":"S113","ch":"紫","t":"フォールディングパス","term":"Folding Pass","lv":"パスガード","tag":"パスガード","fig":"S113","steps":["両膝をまとめる","胸で折りたたむ","すねを越えて横へ"],"goal":"相手の両膝を折りたたみ、動きを止める。","plus":"両脚をまとめ、近いガードを崩せる。","err":"胸の重さが乗らず、膝が戻る。"},{"k":"S114","ch":"紫","t":"レッグウィーブパス","term":"Leg Weave Pass","lv":"パスガード","tag":"パスガード","fig":"S114","steps":["脚の間へ腕を通す","下の脚を握る","腰を抑え回る"],"goal":"脚の間に腕を編み込み、腰を抑える。","plus":"膝を立てた相手の脚をまとめやすい。","err":"頭と肩が浮き、下の脚を放す。"},{"k":"S115","ch":"紫","t":"フローティングパス","term":"Floating Pass","lv":"パスガード","tag":"パスガード","fig":"S115","steps":["両手で支える","胸を軽く乗せる","空いた側へ抜ける"],"goal":"軽く乗り、相手の動く反対側へ抜ける。","plus":"重心を移し、左右へすばやく変えられる。","err":"体重を固定し、足の動きが止まる。"},{"k":"S116","ch":"紫","t":"カートウィールパス","term":"Cartwheel Pass","lv":"パスガード","tag":"パスガード","fig":"S116","steps":["両手をつく","腰を高く上げる","横に静かに着地"],"goal":"脚の上を側転で越え、横へ移る。","plus":"下からの脚を避け、角度を変えられる。","err":"手をつく位置が近く、相手に落ちる。"},{"k":"S117","ch":"紫","t":"デラヒーバガードパス","term":"De La Riva Pass","lv":"パスガード","tag":"パスガード","fig":"S117","steps":["膝を外へ向ける","掛けた足を外す","膝を通し横へ"],"goal":"掛けられた足を外し、横へ抜ける。","plus":"足首の握りを切り、立つ姿勢を戻せる。","err":"足を外さず、膝をひねって進む。"},{"k":"S118","ch":"紫","t":"ダースチョーク","term":"D'Arce Choke","lv":"一本技","tag":"一本技","fig":"S118","steps":["脇の下へ腕を通す","自分の腕をつかむ","胸を近づける"],"goal":"脇から首へ腕を通し、輪をつくる。","plus":"横向きの相手に、上から密着できる。","err":"腕の通しが浅く、顎に当たる。"},{"k":"S119","ch":"紫","t":"アナコンダチョーク","term":"Anaconda Choke","lv":"一本技","tag":"一本技","fig":"S119","steps":["首の下へ腕を通す","脇から出し組む","横へ回り密着"],"goal":"首から脇へ腕を通し、輪をつくる。","plus":"正面で頭を抑えた形から入りやすい。","err":"腕と首の間が空き、回転を急ぐ。"},{"k":"S120","ch":"紫","t":"クロックチョーク","term":"Clock Choke","lv":"一本技","tag":"一本技","fig":"S120","steps":["奥の襟を深く持つ","肩に腰を乗せる","頭側へ歩く"],"goal":"襟を保ち、頭の方へ回って圧をつくる。","plus":"亀の姿勢の相手に、上から攻められる。","err":"腰が浮き、襟の握りが浅い。"},{"k":"S121","ch":"紫","t":"ノースサウスチョーク","term":"North-South Choke","lv":"一本技","tag":"一本技","fig":"S121","steps":["上四方へ回る","首に腕を巻く","腰を低く下げる"],"goal":"頭側から腕を巻き、肩で密着する。","plus":"上から抑えたまま、位置を保ちやすい。","err":"腕が顎に当たり、腰が高く浮く。"},{"k":"S122","ch":"紫","t":"ベースボールチョーク","term":"Baseball Bat Choke","lv":"一本技","tag":"一本技","fig":"S122","steps":["親指を奥襟に入れる","反対手で襟を持つ","肘を寄せ胸を下げる"],"goal":"両手で襟を近く持ち、肘を寄せて圧をつくる。","plus":"膝を乗せた抑え込みから入りやすい。","err":"両手の間が広く、握りが浅い。"},{"k":"S123","ch":"紫","t":"ショートチョーク","term":"Short Choke","lv":"一本技","tag":"一本技","fig":"S123","steps":["首の下へ腕を通す","両手を前で組む","胸を背中に密着"],"goal":"背後から前腕を首に回し、両手を組む。","plus":"腕を深く回せない場面でも形を作れる。","err":"前腕が顎に当たり、背中から胸が離れる。"},{"k":"S124","ch":"紫","t":"ブラボーチョーク","term":"Brabo Choke","lv":"一本技","tag":"一本技","fig":"S124","steps":["襟を引き出す","首の下で受け取る","胸を近づけ引く"],"goal":"相手の襟を首へ回し、輪をつくる。","plus":"道着を使い、腕だけより深く固定できる。","err":"襟がゆるく、受け取る手が遠い。"},{"k":"S125","ch":"紫","t":"リストロック","term":"Wrist Lock","lv":"一本技","tag":"一本技","fig":"S125","steps":["肘を固定する","手の甲を包む","手首を軽く曲げる"],"goal":"肘を止め、手首の動く範囲を抑える。","plus":"小さな動きで、近い距離から狙える。","err":"肘が動き、急に手首へ力を入れる。"},{"k":"S126","ch":"茶","t":"ニーカットからロングステップ","term":"Knee Cut to Long Step","lv":"コンビネーション","tag":"コンビネーション","fig":"S126","steps":["膝で切り込む","防御で止まる","後ろ脚を大きく回す"],"goal":"膝の通過を止められたら、反対側へ回る。","plus":"相手の防ぎ方に合わせ、方向を変えられる。","err":"腰が浮き、脚を回す前に離れる。"},{"k":"S127","ch":"茶","t":"トレアンドからニーオンベリー","term":"Toreando to Knee on Belly","lv":"コンビネーション","tag":"コンビネーション","fig":"S127","steps":["両脚を横へ流す","横へ踏み込む","膝を腹に乗せる"],"goal":"脚を流して横へ出て、膝で抑える。","plus":"パスから抑え込みまで止まらず進める。","err":"脚を放すのが早く、膝が遠くなる。"},{"k":"S128","ch":"茶","t":"レッグドラッグからバック","term":"Leg Drag to Back","lv":"コンビネーション","tag":"コンビネーション","fig":"S128","steps":["脚を横へ引く","腰を抑える","背後で脚を掛ける"],"goal":"脚を横へ流し、相手の背後を取る。","plus":"相手が背を向けた動きに続けやすい。","err":"胸を離し、背中との間を空ける。"},{"k":"S129","ch":"茶","t":"三角からオモプラッタ","term":"Triangle to Omoplata","lv":"コンビネーション","tag":"コンビネーション","fig":"S129","steps":["三角で捕らえる","片脚を肩にかける","起きて肩を制する"],"goal":"三角を守られた流れで、肩関節の攻めへ移る。","plus":"姿勢を起こす相手の力を、次の攻めに使える。","err":"腰を回さず、脚だけでかけようとする。"},{"k":"S130","ch":"茶","t":"三角から腕十字","term":"Triangle to Armbar","lv":"コンビネーション","tag":"コンビネーション","fig":"S130","steps":["三角で捕らえる","体の角度を変える","腕を伸ばす"],"goal":"三角から角度を変え、腕十字へつなげる。","plus":"腕を抜こうとする動きに合わせて攻められる。","err":"両ひざがゆるみ、相手の肘が抜ける。"},{"k":"S131","ch":"茶","t":"キムラからバック","term":"Kimura to Back","lv":"コンビネーション","tag":"コンビネーション","fig":"S131","steps":["キムラで組む","後ろに座る","両足をかける"],"goal":"腕の組み手を保ったまま、背中側へ回る。","plus":"腕を制しているので、相手が向き直りにくい。","err":"移る途中で組み手をほどいてしまう。"},{"k":"S132","ch":"茶","t":"シザースイープから三角","term":"Scissor Sweep to Triangle","lv":"コンビネーション","tag":"コンビネーション","fig":"S132","steps":["シザーで崩す","すねを抜いて肩へ","三角に組む"],"goal":"スイープをこらえた相手を、三角で捕らえる。","plus":"前後どちらの反応にも攻めを続けられる。","err":"引きつけが弱く、相手に姿勢を戻される。"},{"k":"S133","ch":"茶","t":"ヒップバンプからギロチン","term":"Hip Bump to Guillotine","lv":"コンビネーション","tag":"コンビネーション","fig":"S133","steps":["腰をぶつける","首に腕を回す","脚で閉じて引く"],"goal":"起き上がりをこらえた相手の首を捕らえる。","plus":"相手が前に押し返すほど、首を抱えやすい。","err":"腕が浅く、頭を抜かれる。"},{"k":"S134","ch":"茶","t":"アームドラッグから片脚","term":"Arm Drag to Single Leg","lv":"コンビネーション","tag":"コンビネーション","fig":"S134","steps":["腕をつかむ","横へ引き流す","片脚を抱える"],"goal":"腕を流して横に出て、片脚タックルに入る。","plus":"相手の正面を外してから脚に入れる。","err":"引くだけで、自分の足が動かない。"},{"k":"S135","ch":"茶","t":"送襟絞から腕十字","term":"Bow & Arrow to Armbar","lv":"コンビネーション","tag":"コンビネーション","fig":"S135","steps":["襟と脚で伸ばす","脚を顔の前へ","腕を伸ばす"],"goal":"襟を守る相手の腕に、攻めを切り替える。","plus":"守る手が上がると、肘が体から離れやすい。","err":"先に襟を離し、相手に向き直られる。"},{"k":"S136","ch":"茶","t":"キムラトラップ","term":"Kimura Trap","lv":"コントロール","tag":"コントロール","fig":"S136","steps":["手首をつかむ","8の字に組む","胸へ引きつける"],"goal":"両手の組み手で、相手の片腕を制し続ける。","plus":"抑え、背中、関節技へ展開しやすい。","err":"腕が体から離れ、組み手を切られる。"},{"k":"S137","ch":"茶","t":"S字マウント","term":"S-Mount","lv":"コントロール","tag":"コントロール","fig":"S137","steps":["ひざを脇へ上げる","片脚を頭側へ","腰を胸に乗せる"],"goal":"高い位置に座り、片腕を体から離す。","plus":"上体を抑えながら、腕十字へ移りやすい。","err":"腰が浮き、相手に肘を戻される。"},{"k":"S138","ch":"茶","t":"テクニカルマウント","term":"Technical Mount","lv":"コントロール","tag":"コントロール","fig":"S138","steps":["横向きに合わせる","片足を前に立てる","ひざで背中を挟む"],"goal":"横を向いた相手に乗り続け、逃げを防ぐ。","plus":"バックと襟の攻めを同時にねらえる。","err":"体が後ろに離れ、すき間ができる。"},{"k":"S139","ch":"茶","t":"クルシフィックス","term":"Crucifix","lv":"コントロール","tag":"コントロール","fig":"S139","steps":["脚で片腕を挟む","反対の腕をかける","左右に開かせる"],"goal":"相手の両腕を、脚と腕で別々に制する。","plus":"守る手が使えず、首や腕を攻めやすい。","err":"脚の挟みがゆるく、腕を抜かれる。"},{"k":"S140","ch":"茶","t":"リバースサイドコントロール","term":"Reverse Side Control","lv":"コントロール","tag":"コントロール","fig":"S140","steps":["サイドで抑える","足側へ向き直る","腰と脚を抑える"],"goal":"相手の足側を向いて抑え、ひざの戻りを防ぐ。","plus":"脚の動きが見え、マウントへ移りやすい。","err":"重心が高く、後ろへ返される。"},{"k":"S141","ch":"茶","t":"膝十字","term":"Kneebar","lv":"脚関節","tag":"脚関節","fig":"S141","steps":["脚を抱える","両ひざで挟む","腰を前へ出す"],"goal":"相手の脚を体全体で伸ばし、動きを制する。","plus":"両脚で太ももを固定し、力を集めやすい。","err":"ひざの位置が合わず、脚を抜かれる。"},{"k":"S142","ch":"茶","t":"トーホールド","term":"Toe Hold","lv":"脚関節","tag":"脚関節","fig":"S142","steps":["足先をつかむ","手首を組む","かかとを尻側へ"],"goal":"足先を両手の組み手で制し、足首を固める。","plus":"相手の脚が曲がった場面からねらえる。","err":"足首より上を持ち、力が伝わらない。"},{"k":"S143","ch":"茶","t":"カーフスライサー","term":"Calf Slicer","lv":"脚関節","tag":"脚関節","fig":"S143","steps":["すねを膝裏へ","足首を引き寄せる","両脚で固定する"],"goal":"膝裏にすねを当て、曲がった脚を固定する。","plus":"相手が背を向けた場面からも入りやすい。","err":"すねが浅く、膝裏から外れる。"},{"k":"S144","ch":"茶","t":"膝十字のディフェンス","term":"Kneebar Defense","lv":"脚関節","tag":"脚関節","fig":"S144","steps":["足を組んで守る","ひざを引き抜く","上になって起きる"],"goal":"ひざを伸ばされる前に、脚を抜いて守る。","plus":"早く動けば、上の姿勢へ戻りやすい。","err":"脚を伸ばしたまま、力で耐える。"},{"k":"S145","ch":"茶","t":"アンクルロックのディフェンス","term":"Ankle Lock Defense","lv":"脚関節","tag":"脚関節","fig":"S145","steps":["足首を曲げる","上体を起こす","手を切って前へ"],"goal":"足首が伸びる前に、形を崩して守る。","plus":"上体を起こすと、相手の力が弱まりやすい。","err":"つま先を伸ばし、背中を床につける。"},{"k":"S146","ch":"茶","t":"ベリンボロへの対応","term":"Berimbolo Counter","lv":"カウンター","tag":"カウンター","fig":"S146","steps":["腰を低くする","上の脚を押さえる","横へ回って抑える"],"goal":"回り込まれる前に腰を落とし、背中を守る。","plus":"相手の脚を制すると、パスへつなげやすい。","err":"立ったまま腰が高く、背中を見せる。"},{"k":"S147","ch":"茶","t":"片脚タックルへのスプロール","term":"Sprawl vs Single Leg","lv":"カウンター","tag":"カウンター","fig":"S147","steps":["脚を後ろへ引く","腰を沈める","角度をつけて回る"],"goal":"片脚に入られた瞬間、脚を遠ざけて止める。","plus":"相手の頭が下がり、背中へ回りやすい。","err":"腰が高く、脚を抱えられたままになる。"},{"k":"S148","ch":"茶","t":"ニーカットへのフレーム","term":"Knee Cut Counter Frame","lv":"カウンター","tag":"カウンター","fig":"S148","steps":["首と肩にフレーム","腰を横へ逃がす","ひざを差し込む"],"goal":"相手の胸が密着する前に、距離を作る。","plus":"骨で支えるので、腕の力に頼りすぎない。","err":"腕を伸ばし切り、脇をすくわれる。"},{"k":"S149","ch":"茶","t":"オモプラッタへの対応","term":"Omoplata Counter","lv":"カウンター","tag":"カウンター","fig":"S149","steps":["自分の帯をつかむ","姿勢を起こす","体をまたいで外す"],"goal":"肩が伏せられる前に、姿勢を起こして外す。","plus":"早い段階なら、パスにつなげやすい。","err":"頭を下げたまま、腕だけを引き抜く。"},{"k":"S150","ch":"茶","t":"ディープハーフへの対応","term":"Deep Half Counter","lv":"カウンター","tag":"カウンター","fig":"S150","steps":["腰を低く保つ","頭側の肩を抑える","ひざを抜く"],"goal":"下に潜られても、重心を保って脚を抜く。","plus":"起き上がりを止めると、返されにくい。","err":"前に体重をかけすぎ、浮かされる。"},{"k":"S151","ch":"黒","t":"マトリックスガード","term":"Matrix Guard","lv":"ガード","tag":"ガード","fig":"S151","steps":["脚の内側へ入る","片足を遠い腿へ","腰を引き出す"],"goal":"脚の間から片足をかけ、背中側へ回る。","plus":"相手の腰の向きを変えやすい。","err":"かけた足が浅く、ひざをひねられる。"},{"k":"S152","ch":"黒","t":"リバースワームガード","term":"Reverse Worm Guard","lv":"ガード","tag":"ガード","fig":"S152","steps":["襟を脚の間へ","足を内側にかける","襟を引いて崩す"],"goal":"襟と内側の足かけで、片脚を二重に制する。","plus":"相手の脚が下がりにくく、崩しやすい。","err":"襟がゆるく、足だけの形になる。"},{"k":"S153","ch":"黒","t":"リングワームガード","term":"Ringworm Guard","lv":"ガード","tag":"ガード","fig":"S153","steps":["襟を脚の下へ","反対の手で持つ","同じ向きに座る"],"goal":"襟を反対の手で持ち、相手と同じ向きになる。","plus":"座った相手にも、背中や崩しをねらえる。","err":"正面を向いたままで、角度が足りない。"},{"k":"S154","ch":"黒","t":"シングルレッグXからマトリックス","term":"SLX to Matrix","lv":"ガード","tag":"ガード","fig":"S154","steps":["片脚を挟んで崩す","腰を下へ回す","足を遠い腿へ"],"goal":"片脚の形から内側へ回り、背中をねらう。","plus":"まっすぐ立ち直る相手に、角度を変えられる。","err":"腰を回さず、足だけを伸ばす。"},{"k":"S155","ch":"黒","t":"ガードリテンションの連続","term":"Guard Retention Flow","lv":"ガード","tag":"ガード","fig":"S155","steps":["腰に足を当てる","肩を軸に戻る","ひざを間に入れる"],"goal":"抜かれそうでも、足・腰・腕の順で守り直す。","plus":"一つ外されても、次の守りに移れる。","err":"腕だけで押し、腰が止まる。"},{"k":"S156","ch":"黒","t":"プレッシャーパスの組み立て","term":"Pressure Passing System","lv":"システム","tag":"システム","fig":"S156","steps":["腰の動きを止める","首と脇を制する","脚を抜いて抑える"],"goal":"密着して腰、頭、脚の順に自由を減らす。","plus":"すき間が少なく、相手が動きにくい。","err":"急いで脚を抜き、重みが抜ける。"},{"k":"S157","ch":"黒","t":"ルースパスの組み立て","term":"Loose Passing System","lv":"システム","tag":"システム","fig":"S157","steps":["両ひざを持つ","左右に振る","空いた側へ入る"],"goal":"距離を保ち、足の横をすばやく通る。","plus":"守りの反応を見て、左右を選べる。","err":"上体が前に出て、足につかまる。"},{"k":"S158","ch":"黒","t":"バックコントロールの組み立て","term":"Back Control System","lv":"システム","tag":"システム","fig":"S158","steps":["胸を背中につける","守る手を制する","首か腕を選ぶ"],"goal":"背中に密着し、守る手を見て攻めを選ぶ。","plus":"首と腕の両方をねらい続けられる。","err":"首だけを急ぎ、足のかけが外れる。"},{"k":"S159","ch":"黒","t":"マウントの攻めの組み立て","term":"Mount Attack System","lv":"システム","tag":"システム","fig":"S159","steps":["脇まで上がる","肘の開きを見る","腕か襟を選ぶ"],"goal":"高い位置で肘を開かせ、腕か襟を攻める。","plus":"片方を守ると、もう片方が空きやすい。","err":"低い位置のまま、腕だけで攻める。"},{"k":"S160","ch":"黒","t":"サイドからの攻めの組み立て","term":"Side Control Attack System","lv":"システム","tag":"システム","fig":"S160","steps":["肩で頭を向ける","浮いた腕を捕る","マウントへ移る"],"goal":"抑えを保ち、腕の動きから次を選ぶ。","plus":"腕を守る間に、マウントへも移れる。","err":"攻めを急ぎ、胸の圧を抜いてしまう。"},{"k":"S161","ch":"黒","t":"ヘッドクォーターポジション","term":"Headquarters Position","lv":"システム","tag":"システム","fig":"S161","steps":["片脚をまたぐ","両ひざで挟む","反応で道を選ぶ"],"goal":"相手の片脚を挟み、パスの起点を作る。","plus":"ニーカットや横への動きに分かれやすい。","err":"止まったままで、組み手を作られる。"},{"k":"S162","ch":"黒","t":"タートルへの攻めの組み立て","term":"Turtle Attack System","lv":"システム","tag":"システム","fig":"S162","steps":["背中に密着する","片足をかける","倒して両足で制す"],"goal":"亀の相手に密着し、すき間から背中を取る。","plus":"腕、首、背中のどれが空くか見やすい。","err":"体が前に乗りすぎ、落とされる。"},{"k":"S163","ch":"黒","t":"ペーパーカッターチョーク","term":"Paper Cutter Choke","lv":"一本技","tag":"一本技","fig":"S163","steps":["脇下から奥襟へ","反対の手で手前襟","肘を床へ下ろす"],"goal":"横から襟を使い、前腕で首を攻める。","plus":"抑えたまま、少ない動きで入れる。","err":"肘が浮き、前腕が首から離れる。"},{"k":"S164","ch":"黒","t":"ラペルチョーク（サイドから）","term":"Lapel Choke from Side","lv":"一本技","tag":"一本技","fig":"S164","steps":["襟のすそを抜く","首の後ろへ渡す","引いて密着する"],"goal":"相手の襟を首に回し、横から制する。","plus":"片手を離しても、襟で抑えを保ちやすい。","err":"襟にたるみが残り、すぐ外される。"},{"k":"S165","ch":"黒","t":"後ろ三角絞め","term":"Back Triangle","lv":"一本技","tag":"一本技","fig":"S165","steps":["片脚を肩越しに","足首を膝裏へ","脚を閉じて密着"],"goal":"背中側から、首と片腕を脚で挟む。","plus":"脚で上体を固定し、両手を使いやすい。","err":"腰が離れ、脚の三角がゆるむ。"},{"k":"S166","ch":"黒","t":"タリコプラッタ","term":"Tarikoplata","lv":"一本技","tag":"一本技","fig":"S166","steps":["キムラで組む","片脚を肩にかける","腰でゆっくり制す"],"goal":"腕の組み手と脚で、肩の動きを制する。","plus":"腕を守られても、脚の力を加えられる。","err":"脚が首側にずれ、肩を制していない。"},{"k":"S167","ch":"黒","t":"腕十字（バックから）","term":"Armbar from Back Control","lv":"一本技","tag":"一本技","fig":"S167","steps":["片腕を抱える","脚を顔の前へ回す","膝を締めて伸ばす"],"goal":"背後から腕を抱え、肘を伸ばして制する。","plus":"絞めを守る腕を、そのまま攻められる。","err":"膝が開き、相手の肘が抜ける。"},{"k":"S168","ch":"黒","t":"ゴゴプラッタ","term":"Gogoplata","lv":"一本技","tag":"一本技","fig":"S168","steps":["上体を引き寄せる","足を顔の前へ","すねを当てる"],"goal":"高いガードから、すねを使って首を攻める。","plus":"相手の姿勢を低く保つ流れで使える。","err":"ひざに無理をさせ、腰を動かさない。"},{"k":"S169","ch":"黒","t":"モノプラッタ","term":"Monoplata","lv":"一本技","tag":"一本技","fig":"S169","steps":["腕を脚で挟む","脚を顔の前へ通す","座って肩を制す"],"goal":"上から片腕を脚で挟み、肩を制する。","plus":"横やマウントの抑えから入りやすい。","err":"腰が離れ、相手の肘が抜ける。"},{"k":"S170","ch":"黒","t":"ハイエルボーギロチン","term":"High-Elbow Guillotine","lv":"一本技","tag":"一本技","fig":"S170","steps":["前腕をあごの下へ","手を深く組む","肘を高く上げる"],"goal":"肘を高く保ち、首を抱える握りを覚える。","plus":"腕を深く入れるほど、頭を抜かれにくい。","err":"背中を反らし、腕の力だけで引く。"}],"weeks":[["白帯：基礎・ガード・コントロール",1,17],["白帯：コントロール・エスケープ・パスガード",18,34],["白帯：スイープ・一本技・テイクダウン",35,50],["青帯：テイクダウン・ガード・スイープ",51,70],["青帯：スイープ・パスガード・一本技",71,90],["紫帯：ガード・トランジション・スイープ",91,108],["紫帯：スイープ・パスガード・一本技",109,125],["茶帯：コンビネーション・コントロール",126,138],["茶帯：コントロール・脚関節・カウンター",139,150],["黒帯：ガード・システム・一本技",151,170]],"bon":[{"n":1,"t":"昇級前の模擬テスト","d":"主な技を見直しながら、知識を確認。次の昇級までに、どこを復習すればよいかを見つけられます。","p":15},{"n":2,"t":"マットドリル集","d":"くり返しの練習で動きに慣れ、技に親しむためのドリル集。稽古の時間をより活かせます。","p":14},{"n":3,"t":"モビリティガイド","d":"柔術の稽古に向けた体の準備を補う、可動性の動きとエクササイズです。","p":12},{"n":4,"t":"ルールとポイントガイド","d":"柔術の主なルール、ポイント、技の制限を、わかりやすくまとめました。","p":17},{"n":5,"t":"上達チェックリスト","d":"学習を整理しながら、もう知っているポジションと、これから見直すポジションを確かめられます。","p":14}]};
+(function(){
+var S=DATA.sheets, CH={}, IDX={}; DATA.ch.forEach(function(c){CH[c.id]=c}); S.forEach(function(s,i){IDX[s.k]=i});
+var LVN=[];S.forEach(function(s){if(LVN.indexOf(s.lv)<0)LVN.push(s.lv)});
+var P=new URLSearchParams(location.search), DEMO=P.has('demo');
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function load(k,d){if(DEMO)return d;try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){if(DEMO)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var studied=load('jjm-studied',[]), rev=load('jjm-rev',{});
+if(DEMO){studied=S.slice(0,+P.get('demo')||24).map(function(s){return s.k})}
+var fav={};load('jjm-fav',[]).forEach(function(k){fav[k]=1});
+var st={}; studied.forEach(function(k){st[k]=1});
+function setStudied(k,on){if(on)st[k]=1;else delete st[k];studied=Object.keys(st);save('jjm-studied',studied);renderAll()}
+var today=Math.floor(Date.now()/864e5);
+function kn(n){return 'S'+('00'+n).slice(-3)}
+function norm(t){return t.toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-’']/g,' ')}
+function thumb(s){return 'img/t/'+s.fig+'.webp'}
+
+/* HOME */
+function nextSheet(){for(var i=0;i<S.length;i++)if(!st[S[i].k])return S[i];return S[0]}
+function renderHome(){
+ var n=studied.length,p=Math.round(n/170*100),nx=nextSheet();
+ document.getElementById('h-prog').innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b style="font-size:17px;color:var(--sumi);font-weight:900">170枚中 '+n+'枚 学習済み</b><b style="color:var(--soft);font-size:14px">'+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div>'+
+ '<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="muted" style="font-weight:700;margin-bottom:8px">続きから</div><a class="cont" href="#s/'+nx.k+'"><img src="'+thumb(nx)+'" alt=""><div><span class="k" style="color:'+CH[nx.ch].col+'">'+nx.k.slice(1)+' · '+CH[nx.ch].name+'の章</span><b>'+esc(nx.t)+'</b><span class="muted">'+esc(nx.term)+'</span></div></a></div>';
+ var h='<a class="main" href="pdf/jiujitsu-map-all.pdf" download><span class="lt">全</span><span class="tx"><b>柔術からだマップ™ 全170枚</b><small>本編すべて（1冊のPDF）</small></span><span class="go">PDF</span></a>';
+ DATA.ch.forEach(function(c){var n=S.filter(function(s){return s.ch==c.id}).length;
+  h+='<a href="pdf/ch-'+c.f+'.pdf" download><span class="lt" style="background:'+c.col+'">'+c.id+'</span><span class="tx"><b>'+esc(c.name)+'の章</b><small>'+n+'枚</small></span><span class="go">PDF</span></a>'});
+ document.getElementById('h-pdf').innerHTML=h;
+}
+
+/* SHEETS */
+var fCh='all',fLv='all',fQ='';
+function renderSheets(){
+ var lv='<button class="chip'+(fLv=='all'?' on':'')+'" data-lv="all">すべての分類</button>';
+ LVN.forEach(function(l){lv+='<button class="chip'+(fLv==l?' on':'')+'" data-lv="'+l+'">'+l+'</button>'});
+ lv+='<button class="chip'+(fLv=='fav'?' on':'')+'" data-lv="fav">★ お気に入り</button>';
+ document.getElementById('lvchips').innerHTML=lv;
+ var ch='<button class="chip'+(fCh=='all'?' on':'')+'" data-ch="all">すべての帯</button>';
+ DATA.ch.forEach(function(c){ch+='<button class="chip'+(fCh==c.id?' on':'')+'" data-ch="'+c.id+'">'+esc(c.name)+'</button>'});
+ document.getElementById('chchips').innerHTML=ch;
+ var cl='';
+ if(fCh=='all'&&fLv=='all'&&!fQ){cl='<div class="sec" style="margin-top:18px">5つの帯の章</div><div class="chl">';
+  DATA.ch.forEach(function(c){var ss=S.filter(function(s){return s.ch==c.id}),d=ss.filter(function(s){return st[s.k]}).length,p=Math.round(d/ss.length*100);
+   cl+='<button data-ch="'+c.id+'"><span class="lt" style="background:'+c.col+'">'+c.id+'</span><span class="tx"><b>'+esc(c.name)+'</b><small>'+ss[0].k.slice(1)+'–'+ss[ss.length-1].k.slice(1)+' · '+ss.length+'枚 · 学習済み '+d+'枚</small><span class="bar" style="display:block;height:6px"><i style="width:'+p+'%;background:'+c.col+'"></i></span></span></button>'});
+  cl+='</div>'}
+ document.getElementById('chlist').innerHTML=cl;
+ var q=norm(fQ),list=S.filter(function(s){return(fCh=='all'||s.ch==fCh)&&(fLv=='all'||(fLv=='fav'?fav[s.k]:s.lv==fLv))&&(!q||norm(s.k+' '+s.t+' '+s.term+' '+s.tag).indexOf(q)>=0)});
+ document.getElementById('cnt').textContent=(fCh=='all'?'すべての帯':CH[fCh].name+'の章')+' · '+list.length+'枚';
+ document.getElementById('grid').innerHTML=list.map(function(s){
+  return '<a class="sc" href="#s/'+s.k+'"><img src="'+thumb(s)+'" alt="" loading="lazy">'+(st[s.k]?'<span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>':'')+
+  '<span class="lvtag">'+s.lv+'</span>'+(fav[s.k]?'<span class="star"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 3 1.1-6.2L3 9.7l6.2-.9z"/></svg></span>':'')+'<span class="ov"><span class="k">'+s.k.slice(1)+'</span><b>'+esc(s.t)+'</b><small>'+esc(s.term)+'</small></span><span class="cb" style="background:'+CH[s.ch].col+'"></span></a>'}).join('')||'<p class="muted">該当するシートがありません。</p>';
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-lv]');if(b){fLv=b.getAttribute('data-lv');renderSheets();return}
+ b=e.target.closest('[data-ch]');if(b){fCh=b.getAttribute('data-ch');renderSheets();var g=document.getElementById('cnt');if(b.closest('.chl'))g.scrollIntoView({behavior:'smooth'});return}
+ b=e.target.closest('.wkc');if(b&&!e.target.closest('a')){b.classList.toggle('open')}
+});
+document.getElementById('q').addEventListener('input',function(e){fQ=e.target.value.trim();renderSheets()});
+
+/* VIEWER */
+var cur=null,back='#sheets';
+function openSheet(k){var s=S[IDX[k]];if(!s)return;cur=s;
+ document.getElementById('vk').textContent='シート '+s.k.slice(1)+' · '+CH[s.ch].name+'の章 · '+s.lv;
+ document.getElementById('vt').textContent=s.t;
+ var im=document.getElementById('vi');im.src='img/s/'+s.k+'.webp';im.alt=s.t;
+ document.getElementById('vs').scrollTop=0;
+ var m=document.getElementById('vm');m.textContent=st[s.k]?'学習済み':'学習済みにする';m.classList.toggle('done',!!st[s.k]);document.getElementById('vf').classList.toggle('on',!!fav[s.k]);
+ document.getElementById('vw').classList.add('on');document.body.style.overflow='hidden'}
+function closeSheet(){document.getElementById('vw').classList.remove('on');document.getElementById('vw').classList.remove('zoom');document.body.style.overflow='';cur=null}
+document.getElementById('vx').onclick=function(){history.length>1&&location.hash.indexOf('#s/')==0?history.back():(location.hash=back)};
+document.getElementById('vz').onclick=function(){var v=document.getElementById('vw');v.classList.toggle('zoom');this.textContent=v.classList.contains('zoom')?'縮小':'拡大'};
+document.getElementById('vm').onclick=function(){if(cur){setStudied(cur.k,!st[cur.k]);openSheet(cur.k)}};
+document.getElementById('vf').onclick=function(){if(cur){if(fav[cur.k])delete fav[cur.k];else fav[cur.k]=1;save('jjm-fav',Object.keys(fav));this.classList.toggle('on',!!fav[cur.k]);renderSheets()}};
+document.getElementById('vp').onclick=function(){if(cur){var i=IDX[cur.k];if(i>0)location.replace('#s/'+S[i-1].k)}};
+document.getElementById('vn').onclick=function(){if(cur){var i=IDX[cur.k];if(i<S.length-1)location.replace('#s/'+S[i+1].k)}};
+
+/* ROUTE */
+function wkStat(w){var a=w[1],b=w[2],d=0;for(var n=a;n<=b;n++)if(st[kn(n)])d++;return{d:d,t:b-a+1}}
+function split5(a,b){var n=b-a+1,base=Math.floor(n/5),ex=n%5,o=[],s=a;for(var d=0;d<5;d++){var c=base+(d<ex?1:0);o.push([s,s+c-1]);s+=c}return o}
+function wkCard(w,i,isCur){var x=wkStat(w),p=Math.round(x.d/x.t*100),done=x.d==x.t,col=done?'#157A4E':(isCur?'#1452A8':'#0B1F3F');
+ var badge=done?'<span class="badge" style="background:var(--greenl);color:var(--green)">完了</span>':(isCur?'<span class="badge" style="background:var(--hi);color:var(--sumi)">今週</span>':'');
+ var days=split5(w[1],w[2]).map(function(r,j){var l='';for(var n=r[0];n<=r[1];n++){var k=kn(n),s=S[IDX[k]];l+='<a href="#s/'+k+'" class="'+(st[k]?'ok':'')+'">'+k.slice(1)+' '+esc(s.t)+'</a>'}return '<div class="day"><span class="d">'+(j+1)+'日目</span><span class="c">'+l+'</span></div>'}).join('')+
+ '<div class="day"><span class="d">6日目</span><span class="c">復習：今週の'+x.t+'枚の「よくある間違い」を読み返し、<a href="#review" style="background:none;border:0;padding:0;color:var(--red);font-weight:700">復習</a>で問題を解きます。</span></div><div class="day"><span class="d">7日目</span><span class="c">休み：体を休めます。</span></div>';
+ return '<div class="card wkc'+(isCur?' cur':'')+'"><div class="wk"><span class="no" style="background:'+col+'"><small>第</small><b>'+i+'</b><small>週</small></span><span class="tx">'+badge+'<b>'+esc(w[0])+'</b><small>'+kn(w[1]).slice(1)+'–'+kn(w[2]).slice(1)+' · '+x.t+'枚中 '+x.d+'枚 学習済み</small></span></div><div class="bar"><i style="width:'+p+'%"></i></div><div class="days">'+days+'</div></div>'}
+function renderRoute(){var n=studied.length,p=Math.round(n/170*100),ci=0;
+ for(var i=0;i<10;i++){var x=wkStat(DATA.weeks[i]);if(x.d<x.t){ci=i;break}if(i==9)ci=9}
+ document.getElementById('r-sum').innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><b style="font-size:19px;color:var(--sumi);font-weight:900">170枚中 '+n+'枚</b><b style="color:var(--soft)">'+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div><p class="muted" style="margin-top:12px">シートで「学習済みにする」を押すと、ルートの進み具合に数えられます。ルートは学ぶ順番の目安で、稽古のメニューではありません。</p>';
+ document.getElementById('r-cur').innerHTML=wkCard(DATA.weeks[ci],ci+1,true).replace('card wkc cur','card wkc cur open');
+ document.getElementById('r-all').innerHTML=DATA.weeks.map(function(w,i){return wkCard(w,i+1,false)}).join('');
+}
+
+/* REVIEW */
+var vF='all',showRev=P.has('reveal');
+function questions(){var src=S.filter(function(s){return st[s.k]}),fb=false;if(!src.length){src=S.filter(function(s){return s.ch=='白'});fb=true}
+ var qs=[];src.forEach(function(s){
+  qs.push({id:s.k+'g',s:s,q:'「'+s.t+'」の目的は何ですか？',a:'<small>目的</small>'+esc(s.goal)+'<small>利点</small>'+esc(s.plus)});
+  qs.push({id:s.k+'s',s:s,q:'「'+s.t+'」の3つの手順を、順番に言えますか？',a:'<small>3つの手順</small>'+s.steps.map(function(x,i){return (i+1)+'. '+esc(x)}).join('<br>')});
+  qs.push({id:s.k+'e',s:s,q:'「'+s.t+'」でよくある間違いは何ですか？',a:'<small>よくある間違い</small>'+esc(s.err)})});
+ return{qs:qs,fb:fb}}
+var qi=+(P.get('qi')||0);
+function renderReview(){var R=questions(),qs=R.qs;
+ var due=qs.filter(function(q){return rev[q.id]&&rev[q.id].due<=today}),nw=qs.filter(function(q){return!rev[q.id]}),known=qs.filter(function(q){return rev[q.id]&&rev[q.id].due>today});
+ document.getElementById('v-stats').innerHTML='<div><b>'+due.length+'</b><small>今日の復習</small></div><div><b>'+known.length+'</b><small>覚えた</small></div><div><b>'+nw.length+'</b><small>新しい問題</small></div>';
+ var chs={};qs.forEach(function(q){chs[q.s.ch]=1});
+ var c='<button class="chip'+(vF=='all'?' on':'')+'" data-vf="all">すべて</button><button class="chip'+(vF=='due'?' on':'')+'" data-vf="due">今日の復習（'+due.length+'）</button>';
+ DATA.ch.forEach(function(x){if(chs[x.id])c+='<button class="chip'+(vF==x.id?' on':'')+'" data-vf="'+x.id+'">'+esc(x.name)+'</button>'});
+ document.getElementById('v-chips').innerHTML=c;
+ var pool=(vF=='due'?due:qs.filter(function(q){return vF=='all'||q.s.ch==vF})).filter(function(q){return!rev[q.id]||rev[q.id].due<=today});
+ pool.sort(function(a,b){var x=rev[a.id]?0:1,y=rev[b.id]?0:1;return x-y});
+ document.getElementById('v-cnt').textContent=(R.fb?'まだ学習済みのシートがないので、白帯の章から出題します · ':'')+'残り '+pool.length+'問';
+ var box=document.getElementById('v-q');
+ if(!pool.length){box.className='card qc';box.innerHTML='<div class="q">今日の問題はすべて終わりました。</div><p class="hint">シートを学習済みにすると、新しい問題が増えます。</p>';return}
+ var q=pool[qi%pool.length],c2=CH[q.s.ch];
+ box.className='card qc'+(showRev?' rev':'');
+ box.innerHTML='<div class="qh"><span class="tag" style="background:'+c2.col+'">'+q.s.k.slice(1)+' · '+esc(q.s.t)+'</span><a class="open" href="#s/'+q.s.k+'">シートを開く</a></div><div class="q">'+esc(q.q)+'</div>'+
+ (q.ctx?'<div class="ctx"><small>よくある間違い</small>'+esc(q.ctx)+'</div>':'<div class="ctx"><small>シート</small>'+esc(q.s.t)+' · '+esc(q.s.term)+'</div>')+
+ '<div class="ans">'+q.a+'</div><div class="btns"><button class="b-show" id="v-show">答えを見る</button><button class="b-ok" data-ans="ok">わかった</button><button class="b-ag" data-ans="ag">もう一度</button></div><p class="hint">「もう一度」は明日、「わかった」は数日後にまた出てきます。</p>';
+ document.getElementById('v-show').onclick=function(){box.classList.add('rev')};
+ box.querySelectorAll('[data-ans]').forEach(function(b){b.onclick=function(){var r=rev[q.id]||{n:0};
+  if(b.getAttribute('data-ans')=='ok'){r.n++;r.due=today+Math.min(30,3*r.n)}else{r.n=0;r.due=today+1}
+  rev[q.id]=r;save('jjm-rev',rev);showRev=false;renderReview()}});
+}
+document.getElementById('v-chips').addEventListener('click',function(e){var b=e.target.closest('[data-vf]');if(b){vF=b.getAttribute('data-vf');qi=0;showRev=false;renderReview()}});
+
+/* BONUS */
+function renderBonus(){document.getElementById('b-list').innerHTML=DATA.bon.map(function(b){
+ return '<div class="card bo"><img src="img/b/bono-'+b.n+'.webp" alt="" loading="lazy"><div class="tx"><small>特典'+b.n+' · '+b.p+'ページ</small><b>'+esc(b.t)+'</b><p>'+esc(b.d)+'</p><a class="btn" href="pdf/bonus-'+b.n+'.pdf" target="_blank" rel="noopener">PDFを開く</a></div></div>'}).join('')}
+
+document.getElementById('reset').onclick=function(){if(confirm('学習済み・お気に入り・復習の記録をすべて消します。よろしいですか？')){st={};studied=[];rev={};fav={};try{localStorage.removeItem('jjm-studied');localStorage.removeItem('jjm-rev');localStorage.removeItem('jjm-fav')}catch(e){}renderAll()}};
+
+function renderAll(){renderHome();renderSheets();renderRoute();renderReview()}
+function route(){var h=location.hash.slice(1)||'home';
+ if(h.indexOf('s/')==0){openSheet(h.slice(2));return}
+ closeSheet();
+ if(!document.getElementById('p-'+h))h='home';back='#'+h;
+ document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id=='p-'+h)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-p')==h)});
+ if(h=='review')renderReview();
+ window.scrollTo(0,0)}
+renderAll();renderBonus();
+if(location.hash.indexOf('#s/')==0){var k=location.hash.slice(3);document.querySelectorAll('.page')[0].classList.add('on');document.querySelector('#tabs a').classList.add('on')}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
